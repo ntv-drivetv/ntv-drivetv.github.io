@@ -11,289 +11,382 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#FBF7EE">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B0E14" id="theme-color">
+<meta name="color-scheme" content="dark light">
+<script>
+  // Giao diện sáng/tối: lần đầu theo hệ thống; bấm nút ở đầu trang thì nhớ lựa chọn (localStorage "drivetv-theme").
+  // Chạy trong <head> để trang không chớp màu lúc mở.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("drivetv-theme"); } catch (e) {}
+    var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    function apply(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      var m = document.getElementById("theme-color");
+      if (m) m.setAttribute("content", theme === "light" ? "#F5F7FA" : "#0B0E14");
+    }
+    window.DRIVETV_THEME = {
+      get: function () { return document.documentElement.getAttribute("data-theme"); },
+      set: function (theme) { try { localStorage.setItem("drivetv-theme", theme); } catch (e) {} saved = theme; apply(theme); }
+    };
+    apply(saved === "light" || saved === "dark" ? saved : (mq && mq.matches ? "light" : "dark"));
+    if (mq) {
+      var onChange = function (e) { if (!saved) apply(e.matches ? "light" : "dark"); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
-  /* Phong cách: giấy kem có lưới ô, khung viền đen bo tròn có bóng khối lệch, nhãn nghiêng, nút viên thuốc đen bóng vàng,
-     từ khoá tô dạ quang. Minh hoạ dùng huy hiệu và ảnh chụp của chính app. */
+  /* Hướng thiết kế (2026-12): ca-bin xe ban đêm. Nền mực tối lấy từ nền logo #101820, chữ trắng ngà, một màu nhấn đỏ
+     viền biển giới hạn tốc độ (cũng là đỏ nút play trong logo). Dấu riêng: biển giới hạn tròn viền đỏ, chỉ dùng ở chú
+     thích ảnh màn xe và số thứ tự các bước mua. Font Be Vietnam Pro (vẽ cho tiếng Việt), độ đậm 400–600.
+     Giao diện sáng (data-theme="light", mặc định theo hệ thống, nút đổi ở đầu trang), cùng dải màu tông mực; khung màn xe (--screen) luôn tối
+     vì là màn hình đầu xe. Mọi khoảng cách theo lưới 4px. Làm theo quy trình unslop của Damir Sokolovsky (@heydamir), CC BY 4.0. */
   :root {
-    --paper: #FBF7EE;
-    --paper-2: #F4ECDC;
+    --bg: #0B0E14;
+    --deep: #07090D;
+    --screen: #07090D;
+    --card: #11151D;
+    --raised: #1A1F29;
+    --line: rgba(238, 240, 245, 0.08);
+    --line-2: rgba(238, 240, 245, 0.16);
+    --text: #EEF0F5;
+    --text-2: #A9AFBD;
+    --muted: #7C8497;
+    --red: #D2392F;
+    --red-press: #B9322A;
+    --red-ink: #FF8A7F;
+    --header: rgba(11, 14, 20, 0.88);
+    --underline: rgba(238, 240, 245, 0.32);
+    --pressed: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --frame-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+    --sel-small: #4B5262;
+    --warn-bg: rgba(232, 162, 58, 0.10);
+    --warn-line: rgba(232, 162, 58, 0.40);
+    --warn-ink: #F2B65E;
+    --ring: #E53935;
+    --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #F5F7FA;
+    --deep: #ECEFF4;
     --card: #FFFFFF;
-    --ink: #201F1B;
-    --ink-2: #5A564C;
-    --line: #201F1B;
-    --soft-line: #E4DCCB;
-    --lift: #E6DCC8;
-    --yellow: #F2B630;
-    --yellow-soft: #FBF1C7;
-    --blue: #4F5BD5;
-    --red: #C9433F;
-    --orange: #D5652A;
-    --green: #3F7F3A;
-    --teal: #24807F;
-    --purple: #6B48C4;
-    --grid: rgba(32, 31, 27, 0.055);
-    --head: "Lexend", "Quicksand", system-ui, sans-serif;
-    --body: "Quicksand", "Nunito", system-ui, sans-serif;
-    --r: 26px;
+    --raised: #ECEFF4;
+    --line: rgba(17, 24, 39, 0.09);
+    --line-2: rgba(17, 24, 39, 0.18);
+    --text: #111827;
+    --text-2: #4B5565;
+    --muted: #6B7487;
+    --red-ink: #B42318;
+    --header: rgba(245, 247, 250, 0.88);
+    --underline: rgba(17, 24, 39, 0.3);
+    --pressed: 0 1px 2px rgba(17, 24, 39, 0.08);
+    --frame-shadow: 0 24px 64px rgba(17, 24, 39, 0.16);
+    --sel-small: #C3C8D2;
+    --warn-bg: #FFF6E5;
+    --warn-line: #F0C674;
+    --warn-ink: #8A5300;
     color-scheme: light;
   }
+  :root[data-theme="light"] .seg button[aria-pressed="true"] { background: var(--card); }
   * { box-sizing: border-box; }
   html { scroll-behavior: auto; }
-  body {
-    margin: 0; color: var(--ink); font: 500 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased;
-    background-color: var(--paper);
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
   img { max-width: 100%; }
   [hidden] { display: none !important; }
-  h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-  h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
-  h3 { font-size: 1.2rem; font-weight: 700; }
+  h1, h2, h3 { margin: 0; font-weight: 500; text-wrap: balance; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -0.01em; }
+  h3 { font-size: 1.125rem; line-height: 1.35; }
   p { margin: 0; }
-  a { color: var(--blue); }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
-  .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-  .wrap { max-width: 1240px; margin: 0 auto; }
+  b { font-weight: 500; color: var(--text); }
+  a { color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; transition: text-decoration-color 150ms var(--ease); }
+  a:hover { text-decoration-color: var(--text); }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--raised); padding: 2px 6px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+  .gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1200px; margin: 0 auto; }
 
-  /* Khối dùng chung */
-  .box { background: var(--card); border: 2px solid var(--line); border-radius: var(--r); box-shadow: 10px 10px 0 var(--lift); }
-  .tag { display: inline-block; font: 700 0.72rem/1 var(--head); letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); box-shadow: 3px 3px 0 var(--lift); transform: rotate(-2deg); }
-  .mark { background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 88%, transparent 88%); padding: 0 6px; border-radius: 8px; color: #201F1B; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 700 1.05rem/1 var(--body); text-decoration: none; border: 2px solid var(--line); cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
-  .btn.dark { background: #201F1B; color: #FBF7EE; box-shadow: 5px 5px 0 var(--yellow); border-color: #201F1B; }
-  .btn.light { background: var(--card); color: var(--ink); box-shadow: 5px 5px 0 var(--lift); }
-  .btn:hover { transform: translate(-1px, -1px); }
-  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--yellow); }
-  .btn svg { width: 18px; height: 18px; }
-  .spark { position: absolute; width: 26px; height: 26px; color: var(--green); }
+  /* Icon nét (một bộ, một cỡ, một nét) */
+  .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Dấu riêng: biển giới hạn tốc độ */
+  .sign { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 4px var(--ring); color: #111111; font: 600 13px/1 var(--font); font-variant-numeric: tabular-nums; }
+  .sign.sm { width: 24px; height: 24px; box-shadow: inset 0 0 0 3px var(--ring); font-size: 10px; }
+
+  /* Nút */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent; font: 500 15px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn .i { width: 18px; height: 18px; }
+  .btn.primary { background: var(--red); color: #FFFFFF; }
+  .btn.primary:hover { background: var(--red-press); }
+  .btn.secondary { background: var(--raised); color: var(--text); border-color: var(--line); }
+  .btn.secondary:hover { border-color: var(--line-2); }
+  .btn.sm { height: 36px; padding: 0 16px; border-radius: 8px; font-size: 14px; }
 
   /* Đầu trang */
-  [id] { scroll-margin-top: 90px; }
-  header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper-2) 94%, transparent); border-bottom: 2px solid var(--line); backdrop-filter: blur(6px); }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 800 1.3rem/1 var(--head); color: var(--ink); text-decoration: none; }
-  .brand img { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--line); }
-  header.top .wrap { flex-wrap: wrap; }
-  nav.links { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-  nav.links::-webkit-scrollbar { display: none; }
-  nav.links > a { flex: none; padding: 8px 12px; border-radius: 999px; border: 2px solid transparent; }
-  nav.links > a[aria-current="page"] { border-color: var(--line); background: var(--card); box-shadow: 3px 3px 0 var(--lift); text-decoration: none; }
-  nav.links { padding-top: 9px; margin-top: -9px; }
-  .buy-top { min-height: 42px; padding: 0 18px; font-size: 0.95rem; flex: none; }
-  section.block.first { padding-top: 40px; }
-  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .phones figure { margin: 0; padding: 12px; display: grid; gap: 12px; align-content: start; }
-  .phones img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 22px; border: 2px solid var(--line); }
-  .phones figcaption { color: var(--ink-2); font-size: 0.96rem; display: grid; gap: 4px; padding: 0 4px 4px; }
-  .phones figcaption b { color: var(--ink); font: 700 1.05rem/1.2 var(--head); }
-  nav.links > a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.98rem; }
-  nav.links > a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-  .pillbar { display: flex; align-items: center; gap: 6px; padding: 5px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); box-shadow: 4px 4px 0 var(--lift); }
-  .pillbar a { padding: 9px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; color: var(--ink); font-size: 0.95rem; }
-  .pillbar a.dark { background: #201F1B; color: #FBF7EE; box-shadow: 3px 3px 0 var(--yellow); }
+  [id] { scroll-margin-top: 80px; }
+  header.top { position: sticky; top: 0; z-index: 20; background: var(--header); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 600 17px/1 var(--font); color: var(--text); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav.links { display: flex; align-items: center; gap: 4px; }
+  nav.links > a { flex: none; padding: 8px 12px; border-radius: 8px; color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+  nav.links > a:hover { color: var(--text); }
+  nav.links > a[aria-current="page"] { color: var(--text); background: var(--raised); }
+  .menu-btn, nav.links > a.nav-buy { display: none; }
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .theme-btn { display: grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text-2); cursor: pointer; transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+  .theme-btn:hover { color: var(--text); border-color: var(--line-2); }
+  .theme-btn .sun { display: none; }
+  :root[data-theme="light"] .theme-btn .sun { display: block; }
+  :root[data-theme="light"] .theme-btn .moon { display: none; }
 
   /* Hero */
-  .hero { padding-block: 40px 0; }
-  .hero-box { position: relative; background: var(--yellow-soft); background-image: linear-gradient(rgba(32, 31, 27, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(32, 31, 27, 0.06) 1px, transparent 1px); background-size: 22px 22px; padding: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
-  .hero-copy { display: grid; gap: 22px; justify-items: start; }
-  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); }
-  .hero .lede { font-size: 1.15rem; color: var(--ink-2); max-width: 60ch; line-height: 1.75; }
-  .actions { display: flex; flex-wrap: wrap; gap: 16px; }
-  .hero-box .spark.s1 { top: 9%; right: 8%; }
-  .hero-box .spark.s2 { bottom: 10%; right: 6%; width: 18px; height: 18px; }
+  .hero { padding-block: 96px 0; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
+  .eyebrow { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .hero .lede { color: var(--text-2); font-size: 18px; line-height: 1.7; max-width: 36rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-  /* Khung xem màn xe ngay dưới hero */
-  .showcase { margin-top: 28px; overflow: hidden; }
-  .showcase .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 2px solid var(--line); }
-  .showcase .title { display: flex; align-items: center; gap: 12px; }
-  .showcase .title .ic { width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 12px; background: #101820; display: grid; place-items: center; box-shadow: 3px 3px 0 var(--lift); }
-  .showcase .title .ic svg { width: 40px; height: 40px; }
-  .showcase .title b { display: block; font: 700 1.05rem/1.2 var(--head); }
-  .showcase .title small { color: var(--ink-2); }
-  .seg { display: inline-flex; gap: 4px; padding: 4px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); }
-  .seg button { border: 0; background: none; padding: 8px 16px; border-radius: 999px; font: 700 0.92rem/1 var(--body); color: var(--ink); cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: #201F1B; color: #FBF7EE; }
-  .showcase .shot { background: #0B0F14; padding: clamp(8px, 1.6vw, 18px); }
-  .showcase .shot img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .showcase .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 14px 18px; font-size: 0.95rem; color: var(--ink-2); border-top: 2px solid var(--line); }
-  .showcase .legend i { font-style: normal; font-weight: 700; color: var(--ink); }
+  /* Ảnh màn xe ngay dưới hero */
+  .screen { margin-top: 64px; }
+  .screen-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 24px; margin-bottom: 16px; }
+  .screen-bar p { color: var(--muted); font-size: 14px; }
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+  .seg button { height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--text-2); font: 500 14px/1 var(--font); cursor: pointer; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+  .seg button:hover { color: var(--text); }
+  .seg button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: var(--pressed); }
+  .screen-frame { background: var(--screen); border: 1px solid var(--line); border-radius: 20px; padding: 12px; box-shadow: var(--frame-shadow); }
+  .screen-frame img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .legend { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .legend li { display: grid; gap: 8px; align-content: start; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .legend .fig { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--text); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .legend .fig .i { color: var(--text-2); }
 
   /* Phần nội dung */
-  section.block { padding-block: 88px 0; }
-  .head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; align-items: center; margin-bottom: 28px; }
-  .head-row p { color: var(--ink-2); font-size: 1.05rem; }
-  .head { display: grid; gap: 14px; justify-items: start; margin-bottom: 28px; max-width: 70ch; }
-  .head p { color: var(--ink-2); font-size: 1.05rem; }
+  section.block { padding-block: 128px 0; }
+  section.block.first { padding-top: 64px; }
+  .head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+  .head-row p { color: var(--text-2); font-size: 17px; max-width: 36rem; }
+  .head { display: grid; gap: 16px; justify-items: start; margin-bottom: 40px; max-width: 46rem; }
+  .head p { color: var(--text-2); font-size: 17px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .warn { justify-self: stretch; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 16px 20px; display: grid; gap: 12px; }
+  .warn > b { display: flex; align-items: center; gap: 8px; color: var(--warn-ink); font-size: 16px; }
+  .warn ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; }
+  .warn li b { color: var(--text); }
+  .head .note { font-size: 14px; }
 
-  /* Thẻ tính năng nhiều màu */
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .fcard { position: relative; overflow: hidden; color: #FFF; border: 2px solid var(--line); border-radius: 22px; padding: 20px 20px 0; display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; min-height: 330px; box-shadow: 8px 8px 0 var(--lift);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.3px); background-size: 14px 14px; }
-  .fcard .pill { justify-self: start; font: 700 0.7rem/1 var(--head); letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; background: rgba(0, 0, 0, 0.28); border: 1.5px solid rgba(255, 255, 255, 0.55); }
-  .fcard h3 { font-size: 1.3rem; }
-  .fcard p { font-size: 0.98rem; line-height: 1.55; color: rgba(255, 255, 255, 0.92); }
-  .fcard .art { position: relative; height: 128px; margin: 6px -20px 0; border-top: 2px dashed rgba(255, 255, 255, 0.35); display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
-  .fcard .art svg { width: 88px; height: 88px; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.2)); }
-  .fcard .art .chip { position: absolute; font: 800 0.75rem/1 var(--head); padding: 6px 9px; border-radius: 9px; background: #FFF; color: #201F1B; border: 2px solid #201F1B; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25); }
-  .fcard .art .chip.l { left: 16px; top: 22px; transform: rotate(-8deg); }
-  .fcard .art .chip.r { right: 16px; top: 18px; transform: rotate(7deg); }
-  .c-blue { background-color: var(--blue); } .c-red { background-color: var(--red); } .c-orange { background-color: var(--orange); }
-  .c-green { background-color: var(--green); } .c-purple { background-color: var(--purple); } .c-teal { background-color: var(--teal); }
-  .sign { width: 88px; height: 88px; border-radius: 50%; background: #FFF; border: 10px solid #E53935; display: grid; place-items: center; font: 800 2rem/1 var(--head); color: #111; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2); }
+  /* Thẻ tính năng */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+  .fcard.wide { grid-column: span 2; }
+  .fcard .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--raised); color: var(--text-2); margin-bottom: 4px; }
+  .fcard p { color: var(--text-2); font-size: 15px; }
+  .fcard .media { margin-top: 12px; background: var(--screen); border-radius: 12px; padding: 16px; }
+  .fcard .media img { display: block; width: 100%; height: auto; }
+  .fcard.duo { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 32px; align-items: center; }
+  .fcard.duo .copy { display: grid; gap: 12px; align-content: start; }
+  .fcard.duo .media { margin-top: 0; padding: 8px; }
+  .fcard.duo .media img { border-radius: 4px; }
 
-  /* Hai cột: hình + các ý đánh số */
-  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; align-items: stretch; }
-  .split.flip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  /* Khối hình */
+  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; align-items: stretch; }
+  .split.flip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
   .split.flip .visual { order: 2; }
   .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .visual { padding: 22px; display: grid; gap: 16px; align-content: center; }
+  .visual { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; align-content: center; }
   .visual img { display: block; width: 100%; height: auto; }
-  .visual .dark { background: #0B0F14; border-radius: 16px; padding: 10px; }
-  .visual .dark img { border-radius: 10px; }
-  .visual .note { font-size: 0.85rem; color: var(--ink-2); }
-  .visual.solo { max-width: 860px; margin: 0 auto; }
+  .visual .dark { background: var(--screen); border-radius: 12px; padding: 8px; }
+  .visual .dark img { border-radius: 4px; }
+  .visual.solo { max-width: 880px; margin: 0 auto; }
   .visual.solo.wide { max-width: 1000px; }
-  ol.howto { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 10px; color: var(--ink-2); }
-  ol.howto b { color: var(--ink); }
-  .head .note { font-size: 0.92rem; }
-  .terms-box { justify-self: stretch; background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 16px 18px; display: grid; gap: 10px; }
-  .terms-box > b { font: 700 1rem/1.2 var(--head); }
-  .terms-box ul.ticks li { font-weight: 700; }
+  .bubbles { background: var(--screen); border-radius: 12px; padding: 32px 24px; display: grid; gap: 24px; justify-items: center; }
+  .bubbles .v { max-width: 480px; }
 
-  /* Các loại màn hình */
-  .tabs { display: flex; gap: 10px; overflow-x: auto; padding: 4px 10px 12px 2px; scrollbar-width: thin; }
-  .tabs button { flex: none; display: grid; gap: 3px; text-align: left; padding: 10px 16px; border-radius: 16px; border: 2px solid var(--line); background: var(--card); color: var(--ink); font: 700 0.98rem/1.2 var(--body); cursor: pointer; box-shadow: 4px 4px 0 var(--lift); }
-  .tabs button small { font-weight: 600; font-size: 0.8rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .tabs button[aria-selected="true"] { background: #201F1B; color: #FBF7EE; box-shadow: 4px 4px 0 var(--yellow); }
-  .tabs button[aria-selected="true"] small { color: #CFC7B5; }
-  .panel { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .panel.wide { grid-template-columns: minmax(0, 1fr); }
-  .panel.tall { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; }
-  .panel figure { margin: 0; display: grid; gap: 10px; }
-  .panel img { display: block; width: 100%; height: auto; background: #0B0F14; border-radius: 14px; padding: 6px; }
-  .panel figcaption { font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .panel figcaption::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--line); }
-  .panel.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .panel.three.wide { grid-template-columns: minmax(0, 1fr); }
-  .panel.three.tall { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; }
-  .alerts4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .alerts4 li { background: var(--paper); border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 0.92rem; color: var(--ink-2); }
-  .alerts4 b { display: block; color: var(--ink); font: 700 1rem/1.3 var(--head); }
-  .promo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
-  .promo a { display: grid; gap: 10px; padding: 12px; text-decoration: none; color: var(--ink); font-weight: 700; }
-  .promo img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .panel .note { grid-column: 1 / -1; color: var(--ink-2); padding-top: 4px; border-top: 2px dashed var(--soft-line); }
-  .fineprint { font-size: 0.88rem; color: var(--ink-2); margin-top: 16px; }
+  ol.howto { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: h; color: var(--text-2); }
+  ol.howto li { counter-increment: h; position: relative; padding-left: 40px; }
+  ol.howto li::before { content: counter(h); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
 
-  /* Giá + cách mua */
-  .pricing { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; align-items: start; }
-  .plan { padding: 28px; display: grid; gap: 18px; justify-items: start; background: var(--yellow-soft); }
-  .plan > ul { justify-self: stretch; }
-  .plan .amount { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .plan .amount b { font: 800 clamp(3rem, 6vw, 4.2rem)/0.95 var(--head); }
-  .plan .amount span { color: var(--ink-2); font-weight: 700; }
-  ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  ul.ticks li { padding-left: 32px; position: relative; }
-  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23201F1B' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
-  .buy { padding: 28px; display: grid; gap: 18px; }
-  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: s; }
-  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start; }
-  ol.steps li::before { content: "0" counter(s); width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font: 800 0.95rem/1 var(--head); background: var(--card); box-shadow: 3px 3px 0 var(--lift); }
-  ol.steps b { display: block; font: 700 1.05rem/1.3 var(--head); margin-top: 2px; }
-  ol.steps span { color: var(--ink-2); font-size: 0.97rem; }
-  .contact { display: flex; flex-wrap: wrap; gap: 10px; }
-  .contact a, .contact span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.95rem; box-shadow: 3px 3px 0 var(--lift); }
-  .contact a:hover { box-shadow: 3px 3px 0 var(--yellow); }
-  .contact small { color: var(--ink-2); font-weight: 600; }
-  .todo { border: 2px dashed var(--red); color: var(--red); border-radius: 14px; padding: 12px 14px; font-size: 0.95rem; }
+
+  /* Trên điện thoại */
+  .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .phones figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: grid; gap: 16px; align-content: start; }
+  .phones img { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; border-radius: 20px; border: 1px solid var(--line); }
+  .phones figcaption { display: grid; gap: 4px; color: var(--text-2); font-size: 14px; padding: 0 4px 4px; }
+  .phones figcaption b { font-size: 16px; }
 
   /* Cần có */
-  .reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .req { padding: 18px 20px; display: grid; gap: 6px; align-content: start; box-shadow: 6px 6px 0 var(--lift); }
-  .req b { font: 700 1.02rem/1.3 var(--head); }
-  .req p { color: var(--ink-2); font-size: 0.96rem; }
+  .reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .req { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .req > b { font-size: 16px; }
+  .req p { color: var(--text-2); font-size: 14px; }
 
-  /* Hỏi đáp hai cột */
+  /* Các loại màn hình */
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: thin; }
+  .tabs button { flex: none; display: grid; gap: 4px; text-align: left; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text-2); font: 500 14px/1.2 var(--font); cursor: pointer; transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease); }
+  .tabs button:hover { color: var(--text); border-color: var(--line-2); }
+  .tabs button small { font-size: 12px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tabs button[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .tabs button[aria-selected="true"] small { color: var(--sel-small); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .panel.three.wide { grid-template-columns: minmax(0, 1fr); }
+  .panel.three.tall { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: center; }
+  .panel figure { margin: 0; display: grid; gap: 8px; }
+  .panel img { display: block; width: 100%; height: auto; background: var(--screen); border-radius: 8px; padding: 4px; }
+  .panel figcaption { font-size: 14px; font-weight: 500; color: var(--text-2); }
+  .panel .note { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--line); }
+  .fineprint { font-size: 13px; color: var(--muted); margin-top: 16px; }
+  .promo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .promo a { display: grid; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text-2); font-size: 14px; text-decoration: none; transition: border-color 150ms var(--ease); }
+  .promo a:hover { border-color: var(--line-2); color: var(--text); }
+  .promo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .promo span { padding: 0 4px 4px; }
+
+  /* Giá + cách mua */
+  .pricing { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+  .plan, .buy { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: grid; gap: 24px; }
+  .plan { justify-items: start; }
+  .plan > ul { justify-self: stretch; }
+  .plan .amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .plan .amount b { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .plan .amount span { color: var(--muted); }
+  ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: var(--text-2); font-size: 15px; }
+  ul.ticks li { position: relative; padding-left: 28px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; background: var(--text-2);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .terms-box { justify-self: stretch; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; display: grid; gap: 12px; }
+  .terms-box > b { font-size: 15px; }
+  .terms-box ul.ticks li { color: var(--text); }
+  .buy h3 { font-size: 20px; }
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: start; }
+  ol.steps li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 4px var(--ring); color: #111111; display: grid; place-items: center; font-size: 15px; font-weight: 600; }
+  ol.steps b { display: block; font-size: 16px; margin: 4px 0 4px; }
+  ol.steps span { color: var(--text-2); font-size: 15px; }
+  .qr { display: grid; gap: 8px; justify-items: start; margin-top: 12px; text-decoration: none; }
+  .qr img { display: block; width: 200px; height: auto; background: #FFFFFF; border-radius: 12px; padding: 8px; border: 1px solid var(--line); }
+  .qr small { color: var(--muted); font-size: 13px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact a, .contact span { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 14px; transition: border-color 150ms var(--ease); }
+  .contact a:hover { border-color: var(--line-2); }
+  .contact small { color: var(--muted); font-size: 13px; }
+  .contact b { font-weight: 500; }
+  .todo { border: 1px dashed var(--red-ink); color: var(--red-ink); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+
+  /* Hỏi đáp */
   .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; }
-  .faq details { border-bottom: 2px solid var(--soft-line); }
-  .faq summary { cursor: pointer; padding: 18px 0; font: 700 1.05rem/1.4 var(--head); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 16px; font-weight: 500; line-height: 1.45; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23201F1B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center / 16px no-repeat var(--card); transition: transform 160ms; }
+  .faq summary::after { content: ""; flex: none; width: 20px; height: 20px; background: var(--muted); transition: transform 160ms var(--ease);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; }
   .faq details[open] summary::after { transform: rotate(180deg); }
-  .faq details p { padding: 0 0 18px; color: var(--ink-2); }
+  .faq details p { padding: 0 0 20px; color: var(--text-2); font-size: 15px; }
+  .faq details ol { margin: 0; padding: 0 0 20px 20px; display: grid; gap: 8px; color: var(--text-2); font-size: 15px; }
 
   /* Kêu gọi cuối trang */
-  .cta { position: relative; margin-top: 96px; text-align: center; padding: clamp(36px, 6vw, 64px) 20px; display: grid; gap: 18px; justify-items: center; background: var(--yellow-soft); background-image: linear-gradient(rgba(32, 31, 27, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(32, 31, 27, 0.06) 1px, transparent 1px); background-size: 22px 22px; }
-  .cta h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
-  .cta p { color: var(--ink-2); font-size: 1.1rem; }
-  .cta .checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-weight: 700; font-size: 0.95rem; }
-  .cta .checks span::before { content: "✓ "; color: var(--green); }
-  .cta .spark.s1 { top: 18%; left: 9%; } .cta .spark.s2 { top: 26%; right: 10%; width: 18px; height: 18px; }
-  .cta .icon { position: absolute; left: 6%; bottom: 0; width: 120px; }
-  .cta .icon svg { width: 120px; height: 120px; display: block; }
+  .cta { margin-top: 128px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 64px 32px; display: grid; gap: 20px; justify-items: center; text-align: center; }
+  .cta h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+  .cta p { color: var(--text-2); font-size: 17px; max-width: 36rem; }
+  .cta .btn { margin-top: 8px; }
+  .checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; color: var(--text-2); font-size: 14px; }
+  .checks span { display: inline-flex; align-items: center; gap: 8px; }
+  .checks .i { width: 16px; height: 16px; color: var(--muted); }
 
-  footer { margin-top: 72px; border-top: 2px solid var(--line); background: var(--paper-2); padding-block: 28px 40px; font-size: 0.9rem; color: var(--ink-2); }
+  footer { margin-top: 96px; border-top: 1px solid var(--line); background: var(--deep); padding-block: 32px 48px; font-size: 14px; color: var(--muted); }
   footer .wrap { display: grid; gap: 8px; }
-  footer b { color: var(--ink); }
 
-  .menu-btn, nav.links > a.nav-buy { display: none; }
+  /* Một lần hiện lên lúc mở trang */
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hero-top > *, .screen { animation: rise 420ms var(--ease) both; }
+  .hero-top > :nth-child(2) { animation-delay: 60ms; }
+  .screen { animation-delay: 120ms; }
+
   @media (max-width: 1100px) {
     header.top .wrap { row-gap: 0; }
     .brand { order: 1; }
-    .buy-top { order: 2; margin-left: auto; }
-    .menu-btn { order: 3; display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 2px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 3px 3px 0 var(--lift); cursor: pointer; padding: 0; }
-    .menu-btn svg { width: 22px; height: 22px; }
-    .menu-btn path { transition: transform 160ms, opacity 160ms; transform-origin: 12px 12px; }
+    .head-actions { order: 2; margin-left: auto; }
+    .menu-btn { order: 3; display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); color: var(--text); cursor: pointer; padding: 0; }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .menu-btn { border-radius: 8px; }
+    .menu-btn path { transition: transform 160ms var(--ease), opacity 160ms var(--ease); transform-origin: 12px 12px; }
     header.top.open .menu-btn .l1 { transform: translateY(5px) rotate(45deg); }
     header.top.open .menu-btn .l2 { opacity: 0; }
     header.top.open .menu-btn .l3 { transform: translateY(-5px) rotate(-45deg); }
-    nav.links { order: 4; flex-basis: 100%; display: none; flex-direction: column; align-items: stretch; gap: 6px; overflow: visible; margin: 0; padding: 12px 0 6px; }
+    nav.links { order: 4; flex-basis: 100%; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 0 16px; }
     header.top.open nav.links { display: flex; }
-    nav.links > a { font-size: 1.05rem; padding: 12px 16px; border: 2px solid var(--soft-line); border-radius: 14px; background: var(--card); }
-    nav.links > a[aria-current="page"] { border-color: var(--line); }
+    nav.links > a { font-size: 16px; padding: 12px 16px; }
     body.menu-open { overflow: hidden; }
     header.top.open { max-height: 100vh; overflow-y: auto; }
   }
   @media (max-width: 480px) {
     .buy-top { display: none; }
-    .menu-btn { margin-left: auto; }
-    nav.links > a.nav-buy { display: inline-flex; justify-content: center; margin-top: 6px; color: #FBF7EE; background: #201F1B; border-color: #201F1B; box-shadow: 4px 4px 0 var(--yellow); }
+    nav.links > a.nav-buy { display: inline-flex; justify-content: center; margin-top: 8px; color: #FFFFFF; }
   }
   @media (max-width: 980px) {
-    .hero-box .spark.s2 { display: none; }
-    .hero-box, .split, .split.flip, .split.even, .pricing, .head-row { grid-template-columns: minmax(0, 1fr); }
+    .hero-top, .split, .split.flip, .split.even, .pricing, .head-row, .fcard.duo { grid-template-columns: minmax(0, 1fr); }
     .split.flip .visual { order: 0; }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fcard.wide { grid-column: 1 / -1; }
+    .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .faq { grid-template-columns: minmax(0, 1fr); }
-    .cta .icon { display: none; }
     .panel.three:not(.tall):not(.wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .phones { grid-template-columns: minmax(0, 1fr); }
-    .cards, .panel { grid-template-columns: minmax(0, 1fr); }
-    .panel.tall, .panel.three.tall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hero { padding-top: 48px; }
+    .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+    .hero .lede { font-size: 17px; }
+    .actions .btn { flex: 1 1 100%; }
+    .screen { margin-top: 48px; }
+    .screen-frame { padding: 8px; border-radius: 12px; }
+    .screen-frame img { border-radius: 4px; }
+    .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    section.block { padding-top: 80px; }
+    section.block.first { padding-top: 48px; }
+    .cards, .phones, .promo { grid-template-columns: minmax(0, 1fr); }
+    .panel.tall, .panel.three.tall { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; gap: 8px; }
     .panel.three:not(.tall):not(.wide) { grid-template-columns: minmax(0, 1fr); }
-    .promo, .alerts4 { grid-template-columns: minmax(0, 1fr); }
-    .box { box-shadow: 6px 6px 0 var(--lift); }
-    .hero { padding-top: 22px; }
-    section.block { padding-top: 64px; }
-    .btn { min-height: 48px; padding: 0 20px; }
-    .buy-top { min-height: 38px; padding: 0 14px; font-size: 0.88rem; }
-    .brand { font-size: 1.12rem; }
-    .brand img { width: 32px; height: 32px; }
-    .hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); }
-    .hero-box .spark { display: none; }
+    .plan, .buy { padding: 24px; }
+    .visual { padding: 16px; }
+    .bubbles { padding: 20px 12px; gap: 16px; }
+    .cta { margin-top: 96px; padding: 48px 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-top > *, .screen { animation: none; }
+    .btn, a, .faq summary::after, .menu-btn path { transition: none; }
+  }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></symbol>
+    <symbol id="i-lanes" viewBox="0 0 24 24"><path d="M7 20V5"/><path d="m3 9 4-4 4 4"/><path d="M17 20V5"/><path d="m13 9 4-4 4 4"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.55-2.27a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  </defs>
+</svg>
 
 <!--
   ===== THÔNG TIN BÁN HÀNG: SỬA Ở ĐÂY =====
@@ -309,10 +402,10 @@
     configUrl: "https://asia-southeast1-ntv-drivetv-2026.cloudfunctions.net/publicConfig",
     // Điều khoản của gói (mỗi dòng một ý). Ví dụ: "1 tài khoản Google Play", "Cập nhật miễn phí 6 tháng".
     terms: [
-      "Thanh toán 1 lần, xài vĩnh viễn", 
+      "Thanh toán 1 lần, xài vĩnh viễn",
       "Cập nhật miễn phí 6 tháng",
       "Cài từ Google Play, không root máy",
-      "Hỗ trợ cài đặt từ xa qua",
+      "Hỗ trợ cài đặt từ xa qua Zalo, Facebook Messenger",
     ],
     // Kênh liên hệ / gửi email đăng ký. Để trống "" nếu không dùng.
     zalo: "0935179050",          // số điện thoại Zalo, ví dụ "0901234567"
@@ -321,6 +414,8 @@
     phone: "0935179050",
     // Thông tin chuyển khoản (hiện ở bước 3). Ví dụ: "Vietcombank · 0123456789 · NGUYEN VAN A"
     bank: "TPBank · 02038212103 · NGUYEN THI THU THUY",
+    // Ảnh mã QR chuyển khoản (VietQR) hiện ở bước 3. Để trống "" thì ẩn.
+    qr: "img/qr-chuyen-khoan.png",
     // Mã đo lường Google Analytics 4 (dạng "G-XXXXXXXXXX"). Để trống "" thì không gửi thống kê.
     ga: "G-N8YDLB8FYR",
   };
@@ -328,7 +423,7 @@
 
 <header class="top gutter">
   <div class="wrap">
-    <a class="brand" href="#trang-chu"><img src="img/logo.svg" width="36" height="36" alt="">NTV DriveTV</a>
+    <a class="brand" href="#trang-chu"><img src="img/logo.svg" width="32" height="32" alt="">NTV DriveTV</a>
     <nav class="links" id="nav" aria-label="Trang">
       <a href="#trang-chu" data-nav="trang-chu">Trang chủ</a>
       <a href="#tinh-nang" data-nav="tinh-nang">Tính năng</a>
@@ -336,10 +431,13 @@
       <a href="#man-hinh" data-nav="man-hinh">Màn hình xe</a>
       <a href="#bang-gia" data-nav="bang-gia">Bảng giá</a>
       <a href="#hoi-dap" data-nav="hoi-dap">Hỏi đáp</a>
-      <a class="btn dark nav-buy" href="#cach-mua">Mua ngay</a>
+      <a class="btn primary nav-buy" href="#cach-mua">Dùng thử</a>
     </nav>
-    <a class="btn dark buy-top" href="#cach-mua">Mua ngay</a>
-    <button type="button" class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+    <div class="head-actions">
+      <button type="button" class="theme-btn" aria-label="Đổi giao diện sáng / tối"><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn primary sm buy-top" href="#cach-mua">Dùng thử</a>
+    </div>
+    <button type="button" class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
   </div>
 </header>
 
@@ -347,85 +445,81 @@
 <div class="page" data-page="trang-chu" id="trang-chu">
   <section class="hero gutter">
     <div class="wrap">
-      <div class="hero-box box">
-        <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
-        <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
-        <div class="hero-copy">
-          <span class="tag">Cho xe có Android Auto</span>
-          <h1>Xem YouTube trên màn hình xe mà vẫn biết tốc độ, lối rẽ, đèn phía trước</h1>
-          <p class="lede">NTV DriveTV giúp bạn mở YouTube ngay trên màn hình Android Auto của xe. Ở góc màn hình luôn có một bong bóng nhỏ cho bạn biết <span class="mark">đoạn đường cho chạy tối đa bao nhiêu</span>, <span class="mark">xe đang chạy bao nhiêu</span>, <span class="mark">sắp rẽ ở đâu, đi làn nào</span> và <span class="mark">phía trước có đèn giao thông, camera hay đổi tốc độ không</span>. Số liệu lấy từ <b>Waze Mod</b> trên điện thoại, nên Waze báo gì thì bong bóng hiện đúng như vậy.</p>
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Cho xe có Android Auto · khoá điện thoại vẫn chạy · không cần root</p>
+          <h1>YouTube lên màn hình xe, liếc góc màn là biết tốc độ, camera</h1>
+        </div>
+        <div>
+          <p class="lede">Đăng nhập YouTube của bạn, xem ngay trên màn Android Auto. Góc màn có một bong bóng nhỏ báo đường này cho chạy bao nhiêu, xe đang chạy bao nhiêu, sắp rẽ đâu, còn bao xa tới đèn giao thông hay camera. Số liệu lấy từ app Waze Mod trên điện thoại, Waze báo sao bong bóng báo vậy. Chạy thì nghe, dừng đèn đỏ thì xem.</p>
           <div class="actions">
-            <a class="btn dark" href="#cach-mua">Dùng thử miễn phí <span data-trial>3</span> ngày <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn light" href="#man-hinh">Xem trên màn hình giống xe bạn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="btn primary" href="#cach-mua"><span>Dùng thử miễn phí <span data-trial>3</span> ngày</span><svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <a class="btn secondary" href="#man-hinh">Xem trên màn hình giống xe bạn</a>
           </div>
         </div>
       </div>
 
-      <div class="showcase box">
-        <div class="bar">
-          <div class="title"><span class="ic"><svg viewBox="18 18 72 72" aria-hidden="true"><path d="M28,30h52a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-52a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" fill="#FFFFFF"/><path d="M29,34h50a3,3 0,0 1,3 3v32a3,3 0,0 1,-3 3h-50a3,3 0,0 1,-3 -3v-32a3,3 0,0 1,3 -3z" fill="#1B2633"/><path d="M54,40a13,13 0,1 1,0 26a13,13 0,1 1,0 -26z" fill="#FF3D3D"/><path d="M50,46.5L50,59.5L61,53Z" fill="#FFFFFF"/><path d="M42,78h24v3h-24z" fill="#FFFFFF"/></svg></span><div><b>Trên màn hình xe</b><small>Ảnh chụp thật của app, phim hoạt hình Big Buck Bunny</small></div></div>
+      <div class="screen">
+        <div class="screen-bar">
           <div class="seg" role="group" aria-label="Kiểu bong bóng">
             <button type="button" aria-pressed="true" data-shot="doc">Bong bóng dọc</button>
             <button type="button" aria-pressed="false" data-shot="ngang">Bong bóng ngang</button>
           </div>
         </div>
-        <div class="shot">
-          <img data-shot-img="doc" src="img/hero-man-dai.jpg" width="1600" height="600" alt="Màn hình xe dài đang chiếu phim hoạt hình toàn màn hình, góc phải là bong bóng dọc: biển 60, đang chạy 52 km/h, rẽ phải 250 m vào Nguyễn Văn Linh, làn phải được tô, đèn giao thông 180 m, đổi lên 80 sau 700 m, nút Báo cáo. Bên phải là Google Maps.">
+        <div class="screen-frame">
+          <img data-shot-img="doc" src="img/hero-man-dai.jpg" width="1600" height="600" fetchpriority="high" alt="Màn hình xe dài đang chiếu phim hoạt hình toàn màn hình, góc phải là bong bóng dọc: biển 60, đang chạy 52 km/h, rẽ phải 250 m vào Nguyễn Văn Linh, làn phải được tô, đèn giao thông 180 m, đổi lên 80 sau 700 m, nút Báo cáo. Bên phải là Google Maps.">
           <img data-shot-img="ngang" src="img/mh-man-dai-video-ngang.jpg" width="1600" height="600" loading="lazy" alt="Màn hình xe dài chiếu phim hoạt hình, giữa mép trên là bong bóng ngang: biển 60, 52 km/h, rẽ phải 250 m, làn đường, đèn giao thông 180 m, đổi lên 80 sau 700 m, nút Báo cáo." hidden>
         </div>
-        <div class="legend"><span><i>60</i> đường cho chạy tối đa</span><span><i>52</i> xe đang chạy</span><span><i>↱ 250 m</i> lối rẽ sắp tới</span><span><i>⇈ làn</i> làn nên đi được tô sáng</span><span><i>🚦 180 m</i> đèn giao thông phía trước</span><span><i>80 · 700 m</i> sắp đổi tốc độ</span></div>
+        <ul class="legend">
+          <li><span class="fig"><span class="sign">60</span></span>Giới hạn tốc độ</li>
+          <li><span class="fig">52 km/h</span>Xe đang chạy</li>
+          <li><span class="fig"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg>250 m</span>Tới chỗ rẽ</li>
+          <li><span class="fig"><svg class="i" aria-hidden="true"><use href="#i-lanes"/></svg>Làn</span>Làn nên đi</li>
+          <li><span class="fig"><svg class="i" aria-hidden="true"><use href="#i-light"/></svg>180 m</span>Tới đèn giao thông</li>
+          <li><span class="fig"><span class="sign sm">80</span>700 m</span>Sắp đổi biển tốc độ</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head-row">
-        <h2>App giúp được gì cho bạn</h2>
-        <p>Không chỉ để xem YouTube, app còn nhắc bạn tốc độ, camera và đường đi, để mỗi chuyến đi nhẹ nhàng và yên tâm hơn.</p>
-      </div>
+      <div class="head"><h2>Lên xe, kết nối Android Auto là dùng được ngay</h2></div>
       <div class="cards">
-        <article class="fcard c-blue">
-          <span class="pill">YouTube</span>
-          <h3>YouTube trên xe</h3>
-          <p>Bạn đăng nhập YouTube của mình là có sẵn lịch sử xem, danh sách phát; tài khoản Premium thì không có quảng cáo. Dừng, phát, tua ngay trên vô-lăng, hoặc chỉ cần nói "Hey Google, phát … trên DriveTV".</p>
-          <div class="art"><span class="chip l">Premium</span><span class="chip r">Giọng nói</span><svg viewBox="18 18 72 72" aria-hidden="true"><path d="M28,30h52a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-52a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" fill="#FFFFFF"/><path d="M29,34h50a3,3 0,0 1,3 3v32a3,3 0,0 1,-3 3h-50a3,3 0,0 1,-3 -3v-32a3,3 0,0 1,3 -3z" fill="#1B2633"/><path d="M54,40a13,13 0,1 1,0 26a13,13 0,1 1,0 -26z" fill="#FF3D3D"/><path d="M50,46.5L50,59.5L61,53Z" fill="#FFFFFF"/><path d="M42,78h24v3h-24z" fill="#FFFFFF"/></svg></div>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span>
+          <h3>YouTube của chính bạn</h3>
+          <p>Lịch sử xem, danh sách phát còn nguyên, có Premium thì khỏi quảng cáo. Dừng, phát, tua bằng nút trên vô-lăng, hoặc nói "Hey Google, phát … trên DriveTV". Muốn mở trang web khác cũng được.</p>
         </article>
-        <article class="fcard c-red">
-          <span class="pill">Bong bóng</span>
-          <h3>Bong bóng tốc độ</h3>
-          <p>Biển giới hạn và tốc độ xe hiện bằng số lớn, liếc qua là thấy. Chạy tới giới hạn thì số chuyển cam, lỡ chạy quá thì nháy đỏ nhắc bạn. Bong bóng để dọc hay ngang, to hay nhỏ, đặt chỗ nào tuỳ bạn.</p>
-          <div class="art"><span class="chip l">52 km/h</span><span class="chip r">Dọc · Ngang</span><span class="sign">60</span></div>
+        <article class="fcard wide">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+          <h3>Liếc là biết đang chạy bao nhiêu</h3>
+          <p>Biển giới hạn và tốc độ xe hiện số to ở góc màn. Chạy tới giới hạn thì số chuyển cam, lố tốc độ thì nháy đỏ nhắc liền. Bong bóng để dọc hay ngang, to hay nhỏ, nằm góc nào bạn tự chọn.</p>
+          <div class="media"><img src="img/hero-h.png" width="2041" height="172" loading="lazy" alt="Bong bóng kiểu ngang."></div>
         </article>
-        <article class="fcard c-orange">
-          <span class="pill">Cảnh báo</span>
-          <h3>Lối rẽ, làn đường, đèn giao thông, đổi tốc độ</h3>
-          <p>Gần tới ngã rẽ thì hiện mũi tên, tên đường và làn nên đi. Còn khoảng 500 m tới đèn giao thông hay camera là có thanh đếm lùi để bạn kịp giảm tốc. Phía trước sắp đổi tốc độ hay đang kẹt xe cũng được báo trước. Lối rẽ và làn đường có khi dùng Waze Mod. Nếu bạn chỉ đường bằng <b>Google Maps</b> thay vì Waze, bong bóng vẫn hiện mũi tên và khoảng cách tới ngã rẽ lấy từ Google Maps (bật trong thẻ Nâng cao, cần cho phép "Truy cập thông báo").</p>
-          <div class="art"><span class="chip l">🚦 180 m</span><span class="chip r">↱ 250 m</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,0.5a23.5,23.5 0,1 1,0 47.0a23.5,23.5 0,1 1,0 -47.0z" fill="#FFFFFF"/><path d="M24,2.5a21.5,21.5 0,1 1,0 43.0a21.5,21.5 0,1 1,0 -43.0z" fill="#FF8A00"/><path d="M14,16h13a3,3 0,0 1,3,3v6a3,3 0,0 1,-3,3h-13a3,3 0,0 1,-3,-3v-6a3,3 0,0 1,3,-3z" fill="#FFFFFF"/><path d="M30,18.5L37,16V28L30,25.5z" fill="#FFFFFF"/><path d="M16.5,19.8a2.2,2.2 0,1 1,0 4.4a2.2,2.2 0,1 1,0 -4.4z" fill="#FF8A00"/><path d="M20.5,28V35" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5,34.5h8a1.5,1.5 0,0 1,1.5,1.5v0a1.5,1.5 0,0 1,-1.5,1.5h-8a1.5,1.5 0,0 1,-1.5,-1.5v-0a1.5,1.5 0,0 1,1.5,-1.5z" fill="#FFFFFF"/></svg></div>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg></span>
+          <h3>Biết trước chỗ rẽ, đèn giao thông, camera</h3>
+          <p>Sắp tới ngã rẽ là có mũi tên, tên đường và làn nên đi. Còn 500 m tới đèn hay camera thì hiện thanh đếm lùi, kịp giảm tốc. Phía trước đổi biển hay kẹt xe cũng báo sớm. Chỉ đường bằng Google Maps cũng có mũi tên rẽ.</p>
         </article>
-        <article class="fcard c-green">
-          <span class="pill">Cạnh bản đồ</span>
-          <h3>Hiện tốc độ giới hạn bên cạnh bản đồ</h3>
-          <p>Mở Google Maps hay Waze để chỉ đường, thẻ DriveTV bên cạnh bản đồ vẫn hiện biển giới hạn, tốc độ xe, chỗ rẽ và camera. Video thì vẫn phát tiếng bình thường.</p>
-          <div class="art"><span class="chip l">Google Maps</span><span class="chip r">Waze</span><svg viewBox="18 18 72 72" aria-hidden="true"><path d="M28,30h52a6,6 0,0 1,6 6v34a6,6 0,0 1,-6 6h-52a6,6 0,0 1,-6 -6v-34a6,6 0,0 1,6 -6z" fill="#FFFFFF"/><path d="M29,34h50a3,3 0,0 1,3 3v32a3,3 0,0 1,-3 3h-50a3,3 0,0 1,-3 -3v-32a3,3 0,0 1,3 -3z" fill="#1B2633"/><path d="M31,67C35,60 34,54 40,50S47,44 47,42" fill="none" stroke="#6B7A8F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M47,37a3.5,3.5 0,1 1,0 7a3.5,3.5 0,1 1,0 -7z" fill="#6B7A8F"/><path d="M57,39h19a3,3 0,0 1,3 3v24a3,3 0,0 1,-3 3h-19a3,3 0,0 1,-3 -3v-24a3,3 0,0 1,3 -3z" fill="#FF3D3D"/><path d="M60,57.5a6.5,6.5 0,1 1,13 0" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M66.5,57.5L70,52.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M60,62h13v2.5h-13z" fill="#FFFFFF"/><path d="M42,78h24v3h-24z" fill="#FFFFFF"/></svg></div>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></span>
+          <h3>Mở bản đồ vẫn thấy tốc độ</h3>
+          <p>Chuyển qua Google Maps hay Waze, DriveTV thu nhỏ thành một thẻ cạnh bản đồ, vẫn báo tốc độ và camera. Tiếng video không bị ngắt.</p>
         </article>
-        <article class="fcard c-purple">
-          <span class="pill">Menu</span>
-          <h3>Menu trên xe</h3>
-          <p>Bấm nút bánh răng xanh trên màn xe (kéo đi đâu cũng được) là mở menu: về trang chủ YouTube, tải lại, bật tắt bong bóng, chia đôi màn hình. Trang Cài đặt ngay trên xe để chọn kiểu, cỡ bong bóng và giao diện YouTube. Xe có núm xoay hay phím bấm cũng dùng được.</p>
-          <div class="art"><span class="chip l">TV Mode</span><span class="chip r">Núm xoay</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,0.5a23.5,23.5 0,1 1,0 47.0a23.5,23.5 0,1 1,0 -47.0z" fill="#FFFFFF"/><path d="M24,2.5a21.5,21.5 0,1 1,0 43.0a21.5,21.5 0,1 1,0 -43.0z" fill="#3D8BFF"/><path d="M10.5,18L24,11.5L37.5,18L34.5,25H13.5z" fill="#FFFFFF"/><path d="M14.5,24h19a1,1 0,0 1,1,1v2.5a1,1 0,0 1,-1,1h-19a1,1 0,0 1,-1,-1v-2.5a1,1 0,0 1,1,-1z" fill="#1B2633"/><path d="M13.5,28.5H34.5Q33,35 24,35Q15,35 13.5,28.5z" fill="#FFFFFF"/><path d="M24,14.6L27.2,16V18.8C27.2,20.7 25.8,22 24,22.5C22.2,22 20.8,20.7 20.8,18.8V16z" fill="#FFC233"/></svg></div>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span>
+          <h3>Waze báo sai thì ghi lại</h3>
+          <p>Gặp chỗ Waze báo sai tốc độ hay thiếu camera, bấm Báo cáo ngay trên màn xe. Về nhà gửi cho người sửa bản đồ Waze là xong.</p>
         </article>
-        <article class="fcard c-blue">
-          <span class="pill">Mới · 1.4.0</span>
-          <h3>Chia đôi màn hình</h3>
-          <p>YouTube một bên, Waze hoặc app bạn chọn bên kia, chạm được trên màn xe, chạy cả khi khoá máy. Kéo đường chia để co giãn. Tính năng nâng cao, cần app Shizuku miễn phí. <a href="#chia-doi">Xem hướng dẫn</a></p>
-          <div class="art"><span class="chip l">YouTube</span><span class="chip r">Waze</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFFFFF" d="M4,4h7v16H4c-1.1,0 -2,-0.9 -2,-2V6c0,-1.1 0.9,-2 2,-2zM13,4h7c1.1,0 2,0.9 2,2v12c0,1.1 -0.9,2 -2,2h-7V4z"/></svg></div>
-        </article>
-        <article class="fcard c-teal">
-          <span class="pill">Báo bản đồ</span>
-          <h3>Báo lỗi bản đồ</h3>
-          <p>Gặp chỗ Waze báo sai tốc độ hay thiếu camera, bạn bấm Báo cáo trên xe để ghi lại. Về nhà xuất danh sách ra file gửi cho người sửa bản đồ Waze, hoặc tự sửa trên Waze Map Editor.</p>
-          <div class="art"><span class="chip l">CSV</span><span class="chip r">GeoJSON</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,0.5a23.5,23.5 0,1 1,0 47.0a23.5,23.5 0,1 1,0 -47.0z" fill="#FFFFFF"/><path d="M24,2.5a21.5,21.5 0,1 1,0 43.0a21.5,21.5 0,1 1,0 -43.0z" fill="#F5C400"/><path d="M24,9.5C24.9,9.5 25.6,10 26,10.7L38.2,32.3C39,33.8 37.9,35.5 36.2,35.5H11.8C10.1,35.5 9,33.8 9.8,32.3L22,10.7C22.4,10 23.1,9.5 24,9.5z" fill="#1B2633"/><path d="M24.0,17h0a1.6,1.6 0,0 1,1.6,1.6v7.3a1.6,1.6 0,0 1,-1.6,1.6h-0a1.6,1.6 0,0 1,-1.6,-1.6v-7.3a1.6,1.6 0,0 1,1.6,-1.6z" fill="#F5C400"/><path d="M24,29.1a1.9,1.9 0,1 1,0 3.8a1.9,1.9 0,1 1,0 -3.8z" fill="#F5C400"/></svg></div>
+        <article class="fcard wide duo">
+          <div class="copy">
+            <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-split"/></svg></span>
+            <h3>YouTube một bên, Waze một bên</h3>
+            <p>Màn xe chia đôi, một bên YouTube, bên kia Waze hay app nào bạn chọn, chạm được luôn. Dành cho màn xe nhỏ không tự chia bản đồ, cần thêm app Shizuku (miễn phí) và Android 13 trở lên.</p>
+            <p><a href="#chia-doi">Xem cách bật</a></p>
+          </div>
+          <div class="media"><img src="img/chia-doi.jpg" width="1280" height="720" loading="lazy" alt="Màn xe chia hai, YouTube kèm bong bóng tốc độ cạnh bản đồ."></div>
         </article>
       </div>
     </div>
@@ -435,55 +529,57 @@
 <div class="page" data-page="tinh-nang" id="tinh-nang" hidden>
   <section class="block gutter first">
     <div class="wrap">
-      <div class="head"><h2>Bong bóng tốc độ cho bạn biết những gì</h2><p>Bên trái là hai con số bạn cần nhất: đoạn đường cho chạy tối đa bao nhiêu và xe đang chạy bao nhiêu. Bên phải là những gì sắp tới, cái gần nhất nằm trên cùng: lối rẽ và làn nên đi, đèn giao thông, camera, chỗ đổi tốc độ, đoạn kẹt xe. Bong bóng có nằm đè lên video thì bạn vẫn chạm vào video như bình thường.</p></div>
-      <div class="visual box solo">
-        <img src="img/hero-v.png" width="794" height="655" loading="lazy" style="max-width:520px;justify-self:center" alt="Bong bóng dọc: biển 60, đang chạy 48 km/h; rẽ phải 250 m vào Võ Nguyên Giáp; bốn làn, làn phải được tô; đèn giao thông 180 m có thanh đếm lùi; lên 80 sau 700 m; camera 1,2 km; nút Báo cáo.">
-        <img src="img/hero-h.png" width="2041" height="172" loading="lazy" alt="Bong bóng ngang cùng lúc: biển 60, 48 km/h, rẽ phải 250 m, bốn làn, đèn giao thông 180 m, lên 80 sau 700 m, camera 1,2 km, nút Báo cáo.">
-        <img src="img/hero-h-over.png" width="2041" height="172" loading="lazy" alt="Bong bóng ngang lúc chạy quá tốc độ: khối tốc độ nền đỏ, 72 km/h trong khi giới hạn 60.">
-        <ul class="alerts4">
-          <li><b>↱ Lối rẽ sắp tới</b>Mũi tên, khoảng cách và tên đường sẽ rẽ vào.</li>
-          <li><b>⇈ Làn đường</b>Các làn ở nút giao, làn nên đi được tô sáng.</li>
-          <li><b>🚦 Đèn giao thông</b>Còn dưới 500 m thì có thanh đếm lùi màu đỏ.</li>
-          <li><b>80 Đổi tốc độ phía trước</b>Biển giới hạn mới và còn bao xa tới đó.</li>
-        </ul>
-        <p class="note">Số liệu lấy từ Waze Mod. Trên là bong bóng dọc lúc sắp tới ngã rẽ. Giữa là bong bóng ngang cùng tình huống. Dưới là bong bóng ngang lúc lỡ chạy quá tốc độ, phần tốc độ chuyển sang đỏ.</p>
+      <div class="head"><h2>Trong bong bóng có gì</h2><p>Ô trái luôn là biển giới hạn và tốc độ xe. Cột phải là những thứ sắp gặp như chỗ rẽ, đèn, camera, chỗ đổi biển, đoạn kẹt xe, cái nào gần thì nằm trên. Bong bóng nằm đè lên video nhưng bạn vẫn bấm vào video như thường.</p></div>
+      <div class="visual solo">
+        <div class="bubbles">
+          <img class="v" src="img/hero-v.png" width="794" height="655" loading="lazy" alt="Bong bóng dọc: biển 60, đang chạy 48 km/h; rẽ phải 250 m vào Võ Nguyên Giáp; bốn làn, làn phải được tô; đèn giao thông 180 m có thanh đếm lùi; lên 80 sau 700 m; camera 1,2 km; nút Báo cáo.">
+          <img src="img/hero-h.png" width="2041" height="172" loading="lazy" alt="Bong bóng kiểu ngang, cùng số liệu như trên.">
+          <img src="img/hero-h-over.png" width="2041" height="172" loading="lazy" alt="Bong bóng ngang lúc chạy quá tốc độ: khối tốc độ nền đỏ, 72 km/h trong khi giới hạn 60.">
+        </div>
+        <p class="note">Trên là bong bóng dọc, giữa là bong bóng ngang, dưới là lúc lố tốc độ, ô tốc độ chuyển đỏ.</p>
       </div>
     </div>
   </section>
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Đang chỉ đường bằng Google Maps hay Waze vẫn thấy tốc độ</h2><p>Lúc không xem video, bạn cứ để bản đồ chiếm màn hình. Thẻ DriveTV bên cạnh vẫn hiện biển giới hạn và tốc độ xe. Dòng trên cho biết còn bao xa tới chỗ rẽ và rẽ vào đường nào. Dòng dưới chỉ nhắc những gì đáng để ý như đèn giao thông, camera, đổi tốc độ, trạm thu phí. Video vẫn phát tiếng, bạn quay lại là thấy hình ngay.</p></div>
-      <div class="visual box solo wide"><div class="dark"><img src="img/mh-1280x720-ban-do.jpg" width="1280" height="720" loading="lazy" alt="Google Maps bên trái; thẻ DriveTV bên phải có biển 60 to, tốc độ 52 trong vòng tròn nhỏ, viên Đèn đỏ 180 m, dòng rẽ phải 250 m vào Nguyễn Văn Linh và dòng Đèn đỏ 180 m."></div></div>
+      <div class="head"><h2>Chạy theo bản đồ, tốc độ nằm ngay bên cạnh</h2><p>Không xem video thì cứ để bản đồ chiếm màn hình. Thẻ DriveTV bên cạnh báo biển giới hạn, tốc độ xe, chỗ rẽ tiếp theo, nhắc trước đèn, camera, trạm thu phí. Video vẫn phát tiếng, mở lại DriveTV là thấy hình.</p></div>
+      <div class="visual solo wide"><div class="dark"><img src="img/mh-1280x720-ban-do.jpg" width="1280" height="720" loading="lazy" alt="Google Maps bên trái; thẻ DriveTV bên phải có biển 60 to, tốc độ 52 trong vòng tròn nhỏ, viên Đèn đỏ 180 m, dòng rẽ phải 250 m vào Nguyễn Văn Linh và dòng Đèn đỏ 180 m."></div></div>
+    </div>
+  </section>
+
+  <section class="block gutter">
+    <div class="wrap">
+      <div class="head"><h2>Tuỳ chỉnh dễ dàng ngay trên màn hình xe</h2><p>Bấm nút bánh răng xanh (kéo đặt đâu trên màn cũng được) là ra menu: về trang chủ YouTube, tải lại, bật tắt bong bóng, chia đôi màn hình. Vào Cài đặt để đổi kiểu, cỡ bong bóng và giao diện YouTube. Xe có núm xoay hay phím bấm cũng xài được.</p></div>
     </div>
   </section>
 
   <section class="block gutter">
     <div class="wrap">
       <div class="head">
-        <h2>Thấy Waze báo sai? Ghi lại để sửa</h2>
-        <p>Dữ liệu tốc độ và camera của Waze do chính người dùng cập nhật, nên đôi chỗ vẫn còn sai, ví dụ đường đã đổi biển 60 mà Waze vẫn báo 50, hay có camera mà Waze chưa biết. Tính năng này giúp bạn ghi lại những chỗ đó ngay lúc đi qua, để sửa sau cho đúng.</p>
+        <h2>Gặp chỗ Waze sai thì báo cáo rồi sửa, góp cho cộng đồng</h2>
+        <p>Bản đồ Waze do chính người dùng cập nhật nên có chỗ còn sai, kiểu đường đã đổi biển 60 mà Waze vẫn báo 50. Đi ngang chỗ sai thì bấm ghi lại, về nhà tự sửa hoặc gửi người sửa.</p>
         <ol class="howto">
-          <li><b>Trên xe, bấm Báo cáo</b> (nút trên bong bóng hoặc trong menu) rồi chọn loại lỗi: sai tốc độ, thiếu camera, cảnh báo sai, biển cấm… App tự lưu lại vị trí, tốc độ, biển đang được báo và tên đường.</li>
-          <li><b>Về nhà, mở mục Báo cáo bản đồ</b> trên điện thoại để xem lại từng chỗ đã ghi.</li>
-          <li><b>Xuất file</b> gửi cho người sửa bản đồ Waze ở khu vực bạn, hoặc tự vào Waze Map Editor sửa. Sửa xong thì lần sau đi qua, Waze sẽ báo đúng cho bạn và cho cả những người đi sau.</li>
+          <li><b>Trên xe, bấm Báo cáo</b> (trên bong bóng hoặc trong menu), chọn loại lỗi. App tự lưu vị trí, tốc độ, biển đang báo và tên đường.</li>
+          <li><b>Về nhà, mở mục Báo cáo bản đồ</b> trên điện thoại để xem lại.</li>
+          <li><b>Xuất file</b> (CSV hoặc GeoJSON) gửi người sửa bản đồ Waze ở khu bạn, hoặc tự vào Waze Map Editor sửa. Sửa xong, lần sau đi qua đó Waze sẽ báo đúng, người đi sau cũng được nhờ.</li>
         </ol>
-        <p class="note">Báo cáo chỉ nằm trong điện thoại của bạn, app không tự gửi đi đâu cả.</p>
+        <p class="note">Báo cáo nằm trong máy bạn, app không tự gửi đi đâu.</p>
       </div>
       <div class="split even">
-        <div class="visual box"><div class="dark"><img src="img/report-1.jpg" width="486" height="286" loading="lazy" alt="Bảng Báo cáo lỗi bản đồ trên xe: đã lấy vị trí; các ô Đánh dấu nhanh, Sai tốc độ, Thiếu camera, Cảnh báo sai, Biển cấm, Hết cấm, Khác, Đóng."></div></div>
-        <div class="visual box"><div class="dark"><img src="img/report-2.jpg" width="486" height="364" loading="lazy" alt="Bước hai của báo cáo Sai tốc độ: chọn biển đúng từ 30 đến 120."></div></div>
+        <div class="visual"><div class="dark"><img src="img/report-1.jpg" width="486" height="286" loading="lazy" alt="Bảng Báo cáo lỗi bản đồ trên xe: đã lấy vị trí; các ô Đánh dấu nhanh, Sai tốc độ, Thiếu camera, Cảnh báo sai, Biển cấm, Hết cấm, Khác, Đóng."></div></div>
+        <div class="visual"><div class="dark"><img src="img/report-2.jpg" width="486" height="364" loading="lazy" alt="Bước hai của báo cáo Sai tốc độ: chọn biển đúng từ 30 đến 120."></div></div>
       </div>
     </div>
   </section>
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Trên điện thoại</h2><p>Mọi cài đặt làm trên điện thoại, gọn trong năm thẻ: Tổng quan, Báo cáo, Bong bóng, Nâng cao, Cài đặt. Lúc lên xe bạn không phải chỉnh gì thêm.</p></div>
+      <div class="head"><h2>Chỉnh trên điện thoại một lần, lên xe khỏi chỉnh</h2></div>
       <div class="phones">
-        <figure class="box"><img src="img/phone-home.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Tổng quan: việc cần làm có nút làm ngay, ô mở trên xe, danh sách đã sẵn sàng."><figcaption><b>Tổng quan</b>Chỉ hiện những gì còn thiếu, kèm nút làm ngay. Phần đã xong gom thành danh sách dấu tích xanh.</figcaption></figure>
-        <figure class="box"><img src="img/phone-bubble.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Bong bóng: xem trước bong bóng, bật tắt, chọn kiểu dọc hoặc ngang và cỡ."><figcaption><b>Bong bóng</b>Bật tắt, chọn kiểu dọc hay ngang và cỡ. Chỉnh tới đâu thấy bản xem trước đổi tới đó.</figcaption></figure>
-        <figure class="box"><img src="img/phone-advanced.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Nâng cao: chia đôi màn hình, tìm bằng giọng nói qua nút Next, tự phát video đầu, hướng rẽ Google Maps."><figcaption><b>Nâng cao</b>Chia đôi màn hình, tìm video bằng giọng nói qua nút Next, hướng rẽ từ Google Maps. Không đụng tới thì app vẫn chạy bình thường.</figcaption></figure>
+        <figure><img src="img/phone-home.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Tổng quan: việc cần làm có nút làm ngay, ô mở trên xe, danh sách đã sẵn sàng."><figcaption><b>Tổng quan</b>Chỉ hiện việc còn thiếu, có nút làm ngay</figcaption></figure>
+        <figure><img src="img/phone-bubble.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Bong bóng: xem trước bong bóng, bật tắt, chọn kiểu dọc hoặc ngang và cỡ."><figcaption><b>Bong bóng</b>Chọn dọc hay ngang, chọn cỡ, xem trước ngay</figcaption></figure>
+        <figure><img src="img/phone-advanced.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Nâng cao: chia đôi màn hình, tìm bằng giọng nói qua nút Next, tự phát video đầu, hướng rẽ Google Maps."><figcaption><b>Nâng cao</b>Chia đôi màn hình, tìm video bằng giọng nói, hướng rẽ từ Google Maps</figcaption></figure>
       </div>
     </div>
   </section>
@@ -492,24 +588,31 @@
   <section class="block gutter first">
     <div class="wrap">
       <div class="head">
-        <h2>Chia đôi màn hình: YouTube và Waze cùng lúc</h2>
-        <p>Từ bản 1.4.0, màn xe chia hai: <b>YouTube và bong bóng tốc độ một bên</b>, <b>Waze hoặc app bạn chọn bên kia</b> (Vietmap Live, Zalo, Spotify, trình duyệt…). App bên cạnh là app thật trên điện thoại của bạn, chạm được ngay trên màn xe, và vẫn chạy khi điện thoại khoá màn hình. Kéo đường chia ở giữa để co giãn hai bên, đổi chỗ trái phải tuỳ ý.</p>
-        <p class="note">Đây là tính năng <b>nâng cao</b>, mặc định tắt. Không bật thì DriveTV vẫn chạy y như trước.</p>
+        <h2>Vừa xem YouTube vừa chạy Waze trên cùng màn xe</h2>
+        <div class="warn" role="note">
+          <b><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>Đọc trước khi bật</b>
+          <ul>
+            <li><b>Chỉ dành cho màn xe nhỏ</b>, nơi Android Auto để DriveTV chiếm cả màn chứ không tự đặt bản đồ cạnh YouTube. Màn lớn có sẵn bản đồ bên cạnh rồi thì không cần bật.</li>
+            <li><b>Phải bật Tuỳ chọn nhà phát triển.</b> Lúc bật, một số app ngân hàng và VNeID có thể báo lỗi hoặc không mở. Cần dùng mấy app đó thì tắt Tuỳ chọn nhà phát triển (Cài đặt → Tuỳ chọn nhà phát triển → Tắt), xong việc bật lại rồi mở Shizuku → Bắt đầu.</li>
+            <li><b>Trong khung chia đôi</b>, app ngân hàng, VNeID, Netflix luôn hiện màn đen vì các app này chặn hiển thị ra ngoài.</li>
+          </ul>
+        </div>
+        <p>Một bên là YouTube kèm bong bóng tốc độ, bên kia là Waze hay app nào bạn chọn, như Vietmap Live, Zalo, Spotify. Đây là app thật trên điện thoại bạn, chạm trên màn xe được, khoá máy vẫn chạy. Kéo đường chia ở giữa để nới bên nào tuỳ ý, đổi trái phải cũng được.</p>
+        <p class="note">Tính năng này cho ai thích vọc, mặc định tắt. Không bật thì DriveTV vẫn đủ YouTube và bong bóng tốc độ như thường.</p>
       </div>
-      <div class="visual box solo wide"><div class="dark"><img src="img/chia-doi.jpg" width="1280" height="720" loading="lazy" alt="Màn xe chia hai: bên trái YouTube đang chiếu phim kèm bong bóng tốc độ biển 60, đang chạy 48 km/h; bên phải Google Maps; giữa là đường chia mảnh; góc phải có nút bánh răng xanh mở menu."></div>
-        <p class="note">Minh hoạ. Nút bánh răng xanh mở menu DriveTV trên xe: bật tắt chia đôi, chọn cỡ (bằng nhau, app lớn, app cả màn), bên trái hay phải, đổi app.</p>
+      <div class="visual solo wide"><div class="dark"><img src="img/chia-doi.jpg" width="1280" height="720" loading="lazy" alt="Màn xe chia hai: bên trái YouTube đang chiếu phim kèm bong bóng tốc độ biển 60, đang chạy 48 km/h; bên phải Google Maps; giữa là đường chia mảnh; góc phải có nút bánh răng xanh mở menu."></div>
       </div>
     </div>
   </section>
 
   <section class="block gutter" id="chia-doi-can-co">
     <div class="wrap">
-      <div class="head"><h2>Cần có gì</h2></div>
+      <div class="head"><h2>Trước khi bật</h2></div>
       <div class="reqs">
-        <div class="req box"><b>Android 13 trở lên</b><p>Máy Android 12 trở xuống chưa dùng được tính năng này (các tính năng khác vẫn dùng bình thường).</p></div>
-        <div class="req box"><b>App Shizuku</b><p>Miễn phí. Tải trên <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api" rel="noopener" target="_blank">Google Play</a> hoặc bản chính thức trên <a href="https://github.com/RikkaApps/Shizuku/releases" rel="noopener" target="_blank">GitHub</a>.</p></div>
-        <div class="req box"><b>Wi-Fi lúc bật Shizuku</b><p>Chỉ cần lúc bấm Bắt đầu trong Shizuku (Wi-Fi nhà, hoặc phát Wi-Fi từ máy khác). Đi đường không cần Wi-Fi.</p></div>
-        <div class="req box"><b>Bản DriveTV 1.4.0</b><p>Cập nhật NTV DriveTV trên Google Play lên bản mới nhất.</p></div>
+        <div class="req"><b>Android 13 trở lên</b><p>Android 12 trở xuống chưa chia đôi được, mấy phần khác vẫn dùng bình thường.</p></div>
+        <div class="req"><b>App Shizuku</b><p>Miễn phí, tải trên <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api" rel="noopener" target="_blank">Google Play</a> hoặc bản chính thức trên <a href="https://github.com/RikkaApps/Shizuku/releases" rel="noopener" target="_blank">GitHub</a></p></div>
+        <div class="req"><b>Wi-Fi lúc bật Shizuku</b><p>Chỉ cần lúc bấm Bắt đầu trong Shizuku, dùng Wi-Fi nhà hoặc phát từ máy khác. Đi đường thì khỏi</p></div>
+        <div class="req"><b>DriveTV 1.4.0 trở lên</b><p>Đang dùng bản cũ thì cập nhật trên Google Play</p></div>
       </div>
     </div>
   </section>
@@ -517,18 +620,16 @@
   <section class="block gutter" id="chia-doi-cai-dat">
     <div class="wrap">
       <div class="split flip">
-        <div class="visual box"><img src="img/phone-split.jpg" width="540" height="1200" loading="lazy" style="max-width:300px;justify-self:center;border-radius:22px" alt="Màn hướng dẫn Chia đôi màn hình trong app trên điện thoại: giới thiệu, lưu ý app ngân hàng và VNeID, các bước cài đặt một lần."></div>
+        <div class="visual"><img src="img/phone-split.jpg" width="540" height="1200" loading="lazy" style="max-width:300px;justify-self:center;border-radius:20px" alt="Màn hướng dẫn Chia đôi màn hình trong app trên điện thoại: giới thiệu, lưu ý app ngân hàng và VNeID, các bước cài đặt một lần."></div>
         <div class="head">
           <h2>Cài đặt một lần, khoảng 5 phút</h2>
           <ol class="howto">
             <li><b>Cài Shizuku</b> từ <a href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api" rel="noopener" target="_blank">Google Play</a> (hoặc <a href="https://github.com/RikkaApps/Shizuku/releases" rel="noopener" target="_blank">GitHub</a>, tải file <code>.apk</code> mới nhất).</li>
-            <li><b>Bật Tuỳ chọn nhà phát triển</b>: Cài đặt → Thông tin điện thoại → Thông tin phần mềm → chạm <b>Số hiệu bản tạo</b> 7 lần (máy Xiaomi: chạm <b>Phiên bản MIUI / HyperOS</b> 7 lần; máy khác: tìm "Số hiệu bản tạo" trong Cài đặt). Máy báo "Đã bật chế độ nhà phát triển" là được.</li>
-            <li><b>Kết nối Wi-Fi.</b></li>
-            <li><b>Ghép nối Shizuku</b> (chỉ làm lần đầu): mở Shizuku → mục <b>Bắt đầu qua Gỡ lỗi không dây</b> → <b>Ghép nối</b> (Pairing). Shizuku hiện một thông báo để nhập mã. Vào Cài đặt → Tuỳ chọn nhà phát triển → <b>Gỡ lỗi không dây</b> → bật → <b>Ghép nối thiết bị bằng mã ghép nối</b>. Kéo thanh thông báo xuống, nhập mã 6 số vào ô của Shizuku.</li>
+            <li><b>Bật Tuỳ chọn nhà phát triển</b>: Cài đặt → Thông tin điện thoại → Thông tin phần mềm → chạm <b>Số hiệu bản tạo</b> 7 lần (Xiaomi: chạm <b>Phiên bản MIUI / HyperOS</b> 7 lần; máy khác: tìm "Số hiệu bản tạo" trong Cài đặt). Máy báo "Đã bật chế độ nhà phát triển" là được.</li>
+            <li><b>Ghép nối Shizuku</b> (lần đầu, cần Wi-Fi): mở Shizuku → mục <b>Bắt đầu qua Gỡ lỗi không dây</b> → <b>Ghép nối</b> (Pairing). Shizuku sẽ hiện một thông báo chờ nhập mã. Tiếp theo vào Cài đặt → Tuỳ chọn nhà phát triển → <b>Gỡ lỗi không dây</b> → bật → <b>Ghép nối thiết bị bằng mã ghép nối</b>. Kéo thanh thông báo xuống, nhập mã 6 số vào ô của Shizuku.</li>
             <li><b>Bật Shizuku</b>: quay lại Shizuku → <b>Bắt đầu</b> (Start). Thấy dòng "Shizuku đang chạy" là xong.</li>
-            <li><b>Mở NTV DriveTV</b> trên điện thoại → thẻ <b>Nâng cao</b> → <b>Chia đôi màn hình</b>. Bốn bước hiện dấu tích xanh; ở bước "Cho DriveTV dùng Shizuku" bấm <b>Cho phép</b> → chọn <b>Cho phép mọi lúc</b>.</li>
-            <li><b>Bật "Bật chia đôi màn hình"</b> và chọn app sẽ mở bên cạnh YouTube (tối đa 4, app đầu tiên mở mặc định; nên dùng Waze).</li>
-            <li><b>Lên xe</b>: mở DriveTV → bấm <b>nút bánh răng xanh</b> → ô <b>Chia đôi</b>. Muốn chỉnh cỡ, bên trái phải, đổi app: nút bánh răng → <b>Cài đặt</b>.</li>
+            <li><b>Mở NTV DriveTV</b> → thẻ <b>Nâng cao</b> → <b>Chia đôi màn hình</b>. Ở bước "Cho DriveTV dùng Shizuku" bấm <b>Cho phép</b> → <b>Cho phép mọi lúc</b>. Bật <b>"Bật chia đôi màn hình"</b> và chọn app mở cạnh YouTube (tối đa 4, nên dùng Waze).</li>
+            <li><b>Lên xe</b>: mở DriveTV → <b>nút bánh răng xanh</b> → <b>Chia đôi</b>. Muốn chỉnh cỡ, đổi bên trái phải hay đổi app thì vào nút bánh răng → <b>Cài đặt</b>.</li>
           </ol>
         </div>
       </div>
@@ -538,15 +639,12 @@
   <section class="block gutter" id="chia-doi-luu-y">
     <div class="wrap">
       <div class="head">
-        <h2>Lưu ý quan trọng</h2>
+        <h2>Mấy điều nên biết</h2>
         <ol class="howto">
-          <li><b>Mỗi lần khởi động lại điện thoại, Shizuku tắt.</b> Bật Wi-Fi, mở Shizuku → Bắt đầu. Quên thì màn xe nhắc "Cần mở Shizuku"; YouTube vẫn chạy bình thường.</li>
-          <li><b>App ngân hàng và VNeID:</b> khi bật Tuỳ chọn nhà phát triển, một số app ngân hàng và VNeID có thể báo lỗi hoặc không mở được. Khi cần dùng các app đó: Cài đặt → Tuỳ chọn nhà phát triển → <b>Tắt</b>. Muốn dùng lại chia đôi: bật lại, mở Shizuku → Bắt đầu.</li>
-          <li><b>Trong khung chia đôi</b>, app ngân hàng, VNeID, Netflix luôn hiện màn đen (các app này chặn hiển thị ra ngoài).</li>
-          <li><b>Google Maps</b> mở trong khung chia đôi sẽ làm Android Auto tự chuyển màn xe sang Google Maps của Android Auto. Nên dùng <b>Waze</b>.</li>
-          <li><b>Xe đã tự chia 2/3 app + 1/3 bản đồ</b> (màn xe rộng): đó là bố cục của Android Auto, app không đổi được. Khung chia đôi khi đó nằm trong phần 2/3 của DriveTV. Muốn DriveTV toàn màn thì cần đầu xe hoặc bộ chuyển Android Auto không dây cho chỉnh DPI.</li>
-          <li><b>Pin:</b> khi bật, điện thoại ấm hơn và hao pin hơn một chút. Nên cắm sạc khi đi đường dài.</li>
-          <li><b>An toàn:</b> chỉ thao tác khi xe đã dừng. Lúc lái để yên bản đồ và nghe hướng dẫn bằng giọng nói.</li>
+          <li><b>Khởi động lại điện thoại là Shizuku tắt.</b> Bật Wi-Fi (đang đi đường thì phát từ máy khác), mở Shizuku → Bắt đầu là xong. Lỡ quên thì màn xe nhắc "Cần mở Shizuku", YouTube vẫn xem bình thường.</li>
+          <li><b>Nên chọn Waze.</b> Mở Google Maps trong khung chia đôi thì Android Auto tự chuyển qua bản Google Maps dành cho xe.</li>
+          <li><b>Bật chia đôi thì máy ấm hơn</b>, hao pin hơn chút. Đi xa nhớ cắm sạc.</li>
+          <li><b>Chỉ bấm khi xe đã dừng.</b> Đang lái thì để yên bản đồ, nghe chỉ đường bằng giọng nói.</li>
         </ol>
       </div>
     </div>
@@ -557,67 +655,60 @@
     <div class="wrap">
       <div class="head-row">
         <h2>Xem trước trên màn hình giống xe bạn</h2>
-        <p>Bạn chọn cỡ màn hình gần giống xe mình để xem trước nhé. Mỗi cỡ có ba ảnh: xem video với bong bóng ngang, với bong bóng dọc, và lúc đang chỉ đường.</p>
+        <p>Cùng là màn 10 inch, nhưng có xe Android Auto chia đôi DriveTV với bản đồ, có xe lại để DriveTV chiếm cả màn, do độ phân giải và DPI mỗi màn khác nhau. Bạn chọn ô nào giống màn xe mình nhất.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Loại màn hình">
-        <button type="button" role="tab" aria-selected="true" data-tab="800x480">Màn nhỏ 7 inch<small>800 × 480</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="1280x720">Màn 8 – 9 inch<small>1280 × 720</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="1920x1080">Màn 10 inch trở lên<small>1920 × 1080</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="man-vuong">Màn vuông<small>1440 × 1080</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="man-dai">Màn dài<small>1920 × 720</small></button>
-        <button type="button" role="tab" aria-selected="false" data-tab="man-doc">Màn dọc<small>1080 × 1920</small></button>
+        <button type="button" role="tab" aria-selected="true" data-tab="800x480">Màn 7 – 9 inch<small>800 × 480 · 160 dpi</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="1920x1080">Màn 10 inch trở lên<small>1920 × 1080 · 240 dpi</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="man-vuong">Màn vuông<small>1440 × 1080 · 200 dpi</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="man-dai">Màn dài<small>1920 × 720 · 160 dpi</small></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="man-doc">Màn dọc<small>1080 × 1920 · 200 dpi</small></button>
       </div>
-      <div class="panel box three" data-panel="800x480">
-        <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-800x480-video-ngang.jpg" width="800" height="480" loading="lazy" alt="Màn nhỏ 7 inch 800 × 480: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
-        <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-800x480-video-doc.jpg" width="800" height="480" loading="lazy" alt="Màn nhỏ 7 inch 800 × 480: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
-        <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-800x480-ban-do.jpg" width="800" height="480" loading="lazy" alt="Màn nhỏ 7 inch 800 × 480: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Màn nhỏ thì cả hai kiểu bong bóng vẫn hiện đủ lối rẽ, làn, đèn giao thông và đổi tốc độ, video vẫn chiếm gần trọn màn hình.</p>
+      <div class="panel three" data-panel="800x480">
+        <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-800x480-video-ngang.jpg" width="800" height="480" loading="lazy" alt="Màn 7 – 9 inch 800 × 480: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
+        <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-800x480-video-doc.jpg" width="800" height="480" loading="lazy" alt="Màn 7 – 9 inch 800 × 480: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
+        <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-800x480-ban-do.jpg" width="800" height="480" loading="lazy" alt="Màn 7 – 9 inch 800 × 480: Google Maps và thẻ DriveTV."></figure>
+        <p class="note">Lúc xem video, Android Auto không chia bản đồ nên video chiếm hết màn. Bong bóng vẫn hiện đủ chỗ rẽ, làn, đèn và đổi biển.</p>
       </div>
-      <div class="panel box three" data-panel="1280x720" hidden>
-        <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-1280x720-video-ngang.jpg" width="1280" height="720" loading="lazy" alt="Màn 8 – 9 inch 1280 × 720: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
-        <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-1280x720-video-doc.jpg" width="1280" height="720" loading="lazy" alt="Màn 8 – 9 inch 1280 × 720: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
-        <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-1280x720-ban-do.jpg" width="1280" height="720" loading="lazy" alt="Màn 8 – 9 inch 1280 × 720: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Cỡ phổ biến nhất, video và bản đồ nằm cạnh nhau. Bong bóng dọc hiện đủ mọi cảnh báo. Bong bóng ngang cỡ vừa ưu tiên lối rẽ, làn và đèn giao thông, chỗ đổi tốc độ hiện khi tới gần hơn (hoặc chọn cỡ nhỏ để thấy cả).</p>
-      </div>
-      <div class="panel box three" data-panel="1920x1080" hidden>
+      <div class="panel three" data-panel="1920x1080" hidden>
         <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-1920x1080-video-ngang.jpg" width="1280" height="707" loading="lazy" alt="Màn 10 inch trở lên 1920 × 1080: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
         <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-1920x1080-video-doc.jpg" width="1280" height="707" loading="lazy" alt="Màn 10 inch trở lên 1920 × 1080: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
         <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-1920x1080-ban-do.jpg" width="1280" height="707" loading="lazy" alt="Màn 10 inch trở lên 1920 × 1080: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Màn hình độ nét cao thì chữ và số trong bong bóng tự lớn theo, ngồi ghế lái nhìn vẫn rõ.</p>
+        <p class="note">Android Auto chia màn, video nằm cạnh bản đồ. Bong bóng ngang cỡ vừa ưu tiên chỗ rẽ, làn và đèn, chỗ đổi biển tới gần mới hiện. Muốn thấy đủ thì chọn bong bóng dọc hoặc cỡ nhỏ.</p>
       </div>
-      <div class="panel box three" data-panel="man-vuong" hidden>
+      <div class="panel three" data-panel="man-vuong" hidden>
         <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-man-vuong-video-ngang.jpg" width="1080" height="796" loading="lazy" alt="Màn vuông 1440 × 1080: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
         <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-man-vuong-video-doc.jpg" width="1080" height="796" loading="lazy" alt="Màn vuông 1440 × 1080: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
         <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-man-vuong-ban-do.jpg" width="1080" height="796" loading="lazy" alt="Màn vuông 1440 × 1080: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Màn gần vuông thì video chiếm trọn chiều ngang, bong bóng ngang đủ chỗ hiện cả bốn loại cảnh báo.</p>
+        <p class="note">Bong bóng ngang hiện đủ cả chỗ rẽ, làn, đèn và đổi biển.</p>
       </div>
-      <div class="panel box three wide" data-panel="man-dai" hidden>
+      <div class="panel three wide" data-panel="man-dai" hidden>
         <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-man-dai-video-ngang.jpg" width="1600" height="600" loading="lazy" alt="Màn dài 1920 × 720: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
         <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-man-dai-video-doc.jpg" width="1600" height="600" loading="lazy" alt="Màn dài 1920 × 720: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
         <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-man-dai-ban-do.jpg" width="1600" height="600" loading="lazy" alt="Màn dài 1920 × 720: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Màn hình dài thì video rộng rãi, bong bóng ngang đủ chỗ hiện lối rẽ, làn, đèn giao thông lẫn chỗ đổi tốc độ.</p>
+        <p class="note">Video rộng rãi, bong bóng ngang hiện đủ cảnh báo.</p>
       </div>
-      <div class="panel box three tall" data-panel="man-doc" hidden>
+      <div class="panel three tall" data-panel="man-doc" hidden>
         <figure><figcaption>Video · bong bóng ngang</figcaption><img src="img/mh-man-doc-video-ngang.jpg" width="607" height="1061" loading="lazy" alt="Màn dọc 1080 × 1920: video toàn màn hình, bong bóng ngang ở giữa mép trên."></figure>
         <figure><figcaption>Video · bong bóng dọc</figcaption><img src="img/mh-man-doc-video-doc.jpg" width="607" height="1061" loading="lazy" alt="Màn dọc 1080 × 1920: video toàn màn hình, bong bóng dọc ở góc phải trên có lối rẽ, làn, đèn giao thông, đổi tốc độ."></figure>
         <figure><figcaption>Đang chỉ đường</figcaption><img src="img/mh-man-doc-ban-do.jpg" width="607" height="1061" loading="lazy" alt="Màn dọc 1080 × 1920: Google Maps và thẻ DriveTV."></figure>
-        <p class="note">Màn hình dọc thì bản đồ ở trên, video ở dưới. Thẻ DriveTV nhỏ hơn nên bạn xem chủ yếu qua hai dòng chữ.</p>
+        <p class="note">Bản đồ ở trên, video ở dưới, thẻ DriveTV thu gọn còn hai dòng.</p>
       </div>
-      <p class="fineprint">Ảnh chụp trên bộ giả lập màn hình xe của Google, số liệu tốc độ là cảnh mẫu. Trên xe thật, cách Android Auto chia màn hình có thể khác một chút tuỳ hãng xe.</p>
+      <p class="fineprint">Xe thật có thể chia màn hơi khác, tuỳ hãng.</p>
     </div>
   </section>
 
   <section class="block gutter" id="anh-gioi-thieu">
     <div class="wrap">
       <div class="head-row">
-        <h2>Ảnh giới thiệu để chia sẻ</h2>
-        <p>Muốn giới thiệu app cho bạn bè hay nhóm xe? Bấm vào ảnh để tải về, đăng Facebook, Zalo đều vừa khổ.</p>
+        <h2>Ảnh để gửi bạn bè</h2>
+        <p>Bấm vào ảnh là tải về, đúng khổ đăng Facebook hay gửi Zalo luôn.</p>
       </div>
       <div class="promo">
-        <a class="box" href="img/qc-canh-bao.jpg" download><img src="img/qc-canh-bao.jpg" width="1200" height="630" loading="lazy" alt="Ảnh giới thiệu: Biết trước mọi thứ phía trước. Lối rẽ sắp tới, làn đường, đèn giao thông, đổi tốc độ, cạnh bong bóng dọc của app."><span>Bốn cảnh báo · 1200 × 630</span></a>
-        <a class="box" href="img/qc-ngang-doc.jpg" download><img src="img/qc-ngang-doc.jpg" width="1600" height="900" loading="lazy" alt="Ảnh giới thiệu: Bong bóng dọc hay ngang, tuỳ bạn. Hai ảnh chụp màn hình xe."><span>Dọc hay ngang · 1600 × 900</span></a>
-        <a class="box" href="img/qc-vuong.jpg" download><img src="img/qc-vuong.jpg" width="1080" height="1080" loading="lazy" alt="Ảnh giới thiệu vuông: Xem YouTube, vẫn thấy tốc độ."><span>Ảnh vuông · 1080 × 1080</span></a>
-        <a class="box" href="img/qc-moi-man-hinh.jpg" download><img src="img/qc-moi-man-hinh.jpg" width="1080" height="1350" loading="lazy" alt="Ảnh giới thiệu dọc: Vừa mọi màn hình xe, năm cỡ màn hình."><span>Mọi màn hình · 1080 × 1350</span></a>
+        <a href="img/qc-canh-bao.jpg" download><img src="img/qc-canh-bao.jpg" width="1200" height="630" loading="lazy" alt="Ảnh giới thiệu bốn cảnh báo: lối rẽ, làn đường, đèn giao thông, đổi biển, cạnh bong bóng dọc."><span>Bốn cảnh báo · 1200 × 630</span></a>
+        <a href="img/qc-ngang-doc.jpg" download><img src="img/qc-ngang-doc.jpg" width="1600" height="900" loading="lazy" alt="Ảnh giới thiệu: Bong bóng dọc hay ngang, tuỳ bạn. Hai ảnh chụp màn hình xe."><span>Dọc hay ngang · 1600 × 900</span></a>
+        <a href="img/qc-vuong.jpg" download><img src="img/qc-vuong.jpg" width="1080" height="1080" loading="lazy" alt="Ảnh giới thiệu vuông: Xem YouTube, vẫn thấy tốc độ."><span>Ảnh vuông · 1080 × 1080</span></a>
+        <a href="img/qc-moi-man-hinh.jpg" download><img src="img/qc-moi-man-hinh.jpg" width="1080" height="1350" loading="lazy" alt="Ảnh giới thiệu dọc: năm cỡ màn hình xe."><span>Năm cỡ màn · 1080 × 1350</span></a>
       </div>
     </div>
   </section>
@@ -627,29 +718,29 @@
   <section class="block gutter first" id="bang-gia">
     <div class="wrap">
       <div class="head-row">
-        <h2>Giá bản quyền</h2>
-        <p>Bạn cứ cài app dùng thử miễn phí <span data-trial>3</span> ngày với đầy đủ tính năng. Thấy hợp rồi hãy mua nhé.</p>
+        <h2>Dùng thử trước, ưng rồi mới mua</h2>
+        <p>Dùng thử miễn phí <span data-trial>3</span> ngày, mở đủ hết tính năng.</p>
       </div>
       <div class="pricing">
-        <div class="plan box">
+        <div class="plan">
           <div class="amount"><b data-price>200.000đ</b><span>một lần</span></div>
-          <div class="terms-box" id="terms" hidden><b>Khi mua bản quyền</b><ul class="ticks"></ul></div>
+          <div class="terms-box" id="terms" hidden><b>Bản quyền gồm</b><ul class="ticks"></ul></div>
           <ul class="ticks">
             <li>YouTube và trang web trên màn hình Android Auto</li>
-            <li>Bong bóng tốc độ, camera, chỗ rẽ, làn đường từ Waze Mod</li>
-            <li>Tốc độ trên thẻ cạnh bản đồ</li>
-            <li>Menu một chạm, nút vô-lăng, tìm bằng giọng nói</li>
-            <li>Báo lỗi bản đồ, xuất file CSV và GeoJSON</li>
+            <li>Bong bóng báo tốc độ, chỗ rẽ, làn đường, đèn, camera (cần Waze Mod)</li>
+            <li>Thẻ tốc độ cạnh bản đồ</li>
+            <li>Điều khiển bằng nút vô-lăng và giọng nói</li>
+            <li>Ghi lại lỗi bản đồ, xuất file CSV và GeoJSON</li>
           </ul>
-          <a class="btn dark" href="#cach-mua">Mua ngay</a>
+          <a class="btn primary" href="#cach-mua">Xem cách mua</a>
         </div>
-        <div class="buy box" id="cach-mua">
-          <h3>Cách mua và kích hoạt bản quyền</h3>
+        <div class="buy" id="cach-mua">
+          <h3>Mua trong 4 bước</h3>
           <ol class="steps">
-            <li><div><b>Gửi mình email Google của bạn</b><span>Là email đang đăng nhập Google Play trên điện thoại bạn dùng với xe. Mình sẽ thêm email này vào danh sách được cài app trên Google Play.</span></div></li>
-            <li><div><b>Cài app và dùng thử</b><span>Mình gửi bạn link Google Play. Cài xong, bạn mở app, đăng nhập bằng email đó rồi cắm xe là dùng thử được <span data-trial>3</span> ngày.</span></div></li>
-            <li><div><b>Thấy hợp thì chuyển khoản <span data-price>200.000đ</span></b><span id="bank-line">Nội dung chuyển khoản bạn ghi email của mình giúp mình nhé.</span></div></li>
-            <li><div><b>Nhận kích hoạt</b><span>Mình kích hoạt bản quyền cho email của bạn, thường ngay trong ngày. Mở app trên điện thoại là thấy gói đã kích hoạt; trên xe thì có hiệu lực từ lần cắm xe kế tiếp, không cần cài lại gì.</span></div></li>
+            <li><div><b>Nhắn mình email Google của bạn</b><span>Qua Zalo hoặc Facebook ở dưới. Gửi đúng email đang đăng nhập Google Play trên chiếc điện thoại bạn cắm vào xe nha. Lên Google Play tìm sẽ không thấy app đâu, mình phải thêm email bạn vào danh sách thì mới cài được.</span></div></li>
+            <li><div><b>Cài app và dùng thử</b><span>Mình gửi link Google Play. Cài xong đăng nhập bằng email đó, cắm xe là dùng thử <span data-trial>3</span> ngày.</span></div></li>
+            <li><div><b>Ưng thì chuyển khoản <span data-price>200.000đ</span></b><span id="bank-line">Quét mã xong gõ số tiền 200.000đ, nội dung ghi "NTV DriveTV" kèm email Google của bạn để mình biết kích hoạt cho ai.</span><a class="qr" id="qr" href="" download hidden><img src="" width="640" height="958" loading="lazy" alt="Mã QR chuyển khoản TPBank, chủ tài khoản NGUYEN THI THU THUY, số tài khoản 02038212103."><small>Bấm vào mã để lưu ảnh, rồi mở app ngân hàng quét từ ảnh</small></a></div></li>
+            <li><div><b>Mình kích hoạt</b><span>Thường xong trong ngày. Mở app trên điện thoại là thấy đã kích hoạt, lần cắm xe sau dùng luôn, khỏi cài lại.</span></div></li>
           </ol>
           <div class="contact" id="contact" aria-label="Liên hệ"></div>
           <p class="todo" id="contact-todo" hidden>Chưa điền thông tin liên hệ. Sửa khối <code>window.DRIVETV</code> ở đầu file trước khi đăng.</p>
@@ -660,13 +751,13 @@
 
   <section class="block gutter" id="can-co">
     <div class="wrap">
-      <div class="head"><h2>Bạn cần chuẩn bị gì</h2></div>
+      <div class="head"><h2>Cần chuẩn bị gì</h2></div>
       <div class="reqs">
-        <div class="req box"><b>Điện thoại</b><p>Android 10 trở lên, có Google Play, không cần root. Riêng máy Huawei đời mới không có dịch vụ Google nên không chạy được Android Auto.</p></div>
-        <div class="req box"><b>Xe</b><p>Xe có Android Auto, kết nối bằng dây hay không dây đều được.</p></div>
-        <div class="req box"><b>Tài khoản</b><p>Một tài khoản Google để đăng nhập app và giữ bản quyền.</p></div>
-        <div class="req box"><b>Dữ liệu tốc độ</b><p><b>Waze Mod</b> V14 trở lên (có Data API), mở Waze trên điện thoại khi đi. Chưa có Waze Mod thì bạn vẫn xem video được, chỉ là không có bong bóng tốc độ.</p></div>
-        <div class="req box"><b>YouTube</b><p>Nên có YouTube Premium để xem không bị quảng cáo, vì app không chặn quảng cáo.</p></div>
+        <div class="req"><b>Điện thoại</b><p>Android 10 trở lên, có Google Play. Huawei đời mới không có Android Auto nên chưa dùng được.</p></div>
+        <div class="req"><b>Xe</b><p>Có Android Auto, dây hay không dây đều được.</p></div>
+        <div class="req"><b>Tài khoản</b><p>Một tài khoản Google, bản quyền gắn với tài khoản này.</p></div>
+        <div class="req"><b>Dữ liệu tốc độ</b><p><b>Waze Mod</b> V14 trở lên (có Data API), mở sẵn khi chạy. Chưa có Waze Mod thì vẫn xem YouTube, chỉ là không có bong bóng tốc độ.</p></div>
+        <div class="req"><b>YouTube</b><p>Nên có Premium, vì app không chặn quảng cáo.</p></div>
       </div>
     </div>
   </section>
@@ -675,25 +766,23 @@
 <div class="page" data-page="hoi-dap" hidden>
   <section class="block gutter first" id="hoi-dap">
     <div class="wrap">
-      <div class="head"><h2>Câu hỏi thường gặp</h2><p id="community" hidden>Tin bản mới, cách xử lý lỗi, góp ý tưởng: <a id="community-link" href="#" rel="noopener" target="_blank">Tham gia nhóm Facebook NTV DriveTV</a></p></div>
+      <div class="head"><h2>Câu hỏi thường gặp</h2><p id="community" hidden>Muốn hỏi anh em đang dùng hay xem tin bản mới thì vào <a id="community-link" href="#" rel="noopener" target="_blank">nhóm Facebook NTV DriveTV</a></p></div>
       <div class="faq">
         <div>
-          <details><summary>Xe của tôi có dùng được không?</summary><p>Xe có Android Auto và điện thoại chạy Android 10 trở lên là dùng được bạn nhé. Bạn có thể xem trước ảnh trên màn hình giống xe mình ở mục <a href="#man-hinh">Màn hình xe</a>.</p></details>
-          <details><summary>Có phải root máy hay cài đặt phức tạp không?</summary><p>Không đâu. App cài từ Google Play như mọi app khác, không cần root, không cần bật chế độ nhà phát triển. Riêng tính năng nâng cao <a href="#chia-doi">Chia đôi màn hình</a> mới cần app Shizuku và bật chế độ nhà phát triển, ai cần mới bật.</p></details>
-          <details><summary>Dùng thử bao lâu? Hết hạn thì sao?</summary><p>Được dùng thử <span data-trial>3</span> ngày. Hết hạn thì màn hình xe sẽ báo để bạn mua bản quyền. Nếu hết hạn đúng lúc đang chạy thì app cũng không tắt giữa đường, phải tới lần cắm xe sau mới báo.</p></details>
-          <details><summary>Số liệu trên bong bóng lấy từ đâu?</summary><p>Từ Waze Mod chạy trên điện thoại của bạn: giới hạn, tốc độ, camera, cảnh báo, chỗ rẽ và làn đường. App không tự đo tốc độ bằng GPS, nên số liệu luôn khớp với Waze.</p></details>
-          <details><summary>Không có Waze Mod thì sao?</summary><p>Bạn vẫn xem YouTube và trang web bình thường. Bong bóng sẽ nhắc mở app nguồn tốc độ; nếu không dùng thì bạn tắt bong bóng đi cũng được.</p></details>
-          <details><summary>Có bị quảng cáo YouTube không?</summary><p>App mở YouTube giống như trên trình duyệt và không chặn quảng cáo. Bạn đăng nhập tài khoản có YouTube Premium là không còn quảng cáo.</p></details>
-          <details><summary>Chỉ đường bằng Google Maps có hiện chỗ rẽ không?</summary><p>Có. DriveTV đọc thông báo dẫn đường của Google Maps để hiện mũi tên và khoảng cách tới ngã rẽ trên bong bóng. Google Maps không cung cấp giới hạn tốc độ hay camera ở Việt Nam, phần đó vẫn lấy từ Waze Mod.</p></details>
+          <details><summary>Xe tôi có dùng được không?</summary><p>Xe có Android Auto, điện thoại Android 10 trở lên là dùng được. Muốn chắc thì xem ảnh ở mục <a href="#man-hinh">Màn hình xe</a>.</p></details>
+          <details><summary>Xe đang chạy có xem video được không?</summary><p>Chỉ xem khi xe dừng thôi. Đang lái thì để video phát tiếng hoặc mở bản đồ.</p></details>
+          <details><summary>Có phải root máy không?</summary><p>Không cần root, cũng khỏi bật chế độ nhà phát triển. Chỉ <a href="#chia-doi">Chia đôi màn hình</a> mới cần Shizuku và chế độ này, muốn dùng thì bật.</p></details>
+          <details><summary>Sao tìm trên CH Play không thấy app?</summary><p>Vì app chỉ cài được khi email của bạn có trong danh sách. Nhắn mình email Google, mình thêm vào rồi gửi link cho.</p></details>
+          <details><summary>Dùng thử mấy ngày? Hết hạn có bị tắt giữa đường không?</summary><p><span data-trial>3</span> ngày. Đang chạy mà hết hạn thì app không tắt ngang đâu, lần cắm xe sau mới báo.</p></details>
+          <details><summary>Bong bóng lấy tốc độ từ đâu, có chuẩn không?</summary><p>Lấy từ Waze Mod trên điện thoại, Waze báo sao bong bóng báo vậy. Bản đồ Waze đôi chỗ còn sai, gặp thì bấm Báo cáo ghi lại. Không có Waze Mod thì vẫn xem YouTube, tắt bong bóng đi cho gọn.</p></details>
         </div>
         <div>
-          <details><summary>Chuyển sang Google Maps thì video có tắt không?</summary><p>Không tắt đâu. Video vẫn phát tiếng, bạn quay lại DriveTV là thấy hình ngay.</p></details>
-          <details><summary>Khoá điện thoại có chạy không?</summary><p>Có. Bạn cứ khoá màn hình điện thoại cho đỡ nóng máy, video và bong bóng trên xe vẫn chạy bình thường.</p></details>
-          <details><summary>Máy Xiaomi / OPPO / vivo: bong bóng mất tốc độ khi khoá máy?</summary><p>Các máy này hay tự tắt Waze và NTV DriveTV khi khoá màn hình để tiết kiệm pin, nên bong bóng mất tốc độ (xe hiện "Waze Mod bị tắt khi khoá máy"). Bạn làm giúp mình: 1) Cài đặt → Ứng dụng → lần lượt <b>Waze</b>, <b>NTV DriveTV</b>, <b>Google Maps</b>, <b>Android Auto</b>: bật <b>Tự khởi chạy</b>, mục <b>Tiết kiệm pin</b> chọn <b>Không hạn chế</b>. 2) Mở đa nhiệm, kéo xuống ô Waze và NTV DriveTV để <b>khoá</b> (biểu tượng ổ khoá). Trong app, thẻ Tổng quan có hàng "Chạy nền" / "MIUI" mở thẳng các màn cài đặt này.</p></details>
-          <details><summary>Đổi điện thoại mới thì sao?</summary><p>Bạn nhắn mình gỡ máy cũ ra khỏi bản quyền, rồi đăng nhập cùng tài khoản Google trên máy mới là dùng tiếp được.</p></details>
-          <details><summary>Báo bản đồ sai có gửi đi đâu không?</summary><p>Không. Báo cáo chỉ lưu trong điện thoại của bạn. Khi cần thì bạn tự xuất file để gửi người sửa bản đồ Waze, hoặc tự sửa trên Waze Map Editor.</p></details>
-          <details><summary>Chia đôi màn hình có ảnh hưởng app ngân hàng không?</summary><p>Chia đôi màn hình cần bật chế độ nhà phát triển. Khi bật, một số app ngân hàng và VNeID có thể không mở được; lúc cần dùng thì tắt chế độ nhà phát triển, xong bật lại và mở Shizuku → Bắt đầu. Không dùng chia đôi thì không ảnh hưởng gì. Xem <a href="#chia-doi-luu-y">lưu ý</a>.</p></details>
-          <details><summary>Xe đang chạy có xem video được không?</summary><p>Bạn chỉ nên xem khi xe đã dừng. Lúc đang lái thì để video phát tiếng hoặc mở bản đồ, và tập trung quan sát đường nhé. An toàn là trên hết.</p></details>
+          <details><summary>Có quảng cáo không?</summary><p>App không chặn quảng cáo. Tài khoản có YouTube Premium là hết quảng cáo.</p></details>
+          <details><summary>Chỉ đường bằng Google Maps thì bong bóng có hiện chỗ rẽ không?</summary><p>Có. Vào thẻ Nâng cao bật mục hướng rẽ Google Maps, app sẽ xin quyền "Truy cập thông báo" để lấy mũi tên rẽ. Giới hạn tốc độ và camera thì vẫn lấy từ Waze Mod.</p></details>
+          <details><summary>Khoá điện thoại bỏ túi có chạy không?</summary><p>Có. Cứ khoá máy bỏ túi cho đỡ nóng, video và bong bóng trên xe vẫn chạy.</p></details>
+          <details><summary>Máy Xiaomi, OPPO, vivo khoá máy là bong bóng mất tốc độ?</summary><p>Mấy máy này hay tự tắt Waze và DriveTV khi khoá máy để tiết kiệm pin, màn xe sẽ hiện "Waze Mod bị tắt khi khoá máy". Ở thẻ Tổng quan trong app, hàng "Chạy nền" / "MIUI" mở thẳng tới chỗ cần chỉnh.</p><ol><li>Vào Cài đặt → Ứng dụng, mở lần lượt <b>Waze</b>, <b>NTV DriveTV</b>, <b>Google Maps</b>, <b>Android Auto</b>, bật <b>Tự khởi chạy</b> và ở mục <b>Tiết kiệm pin</b> chọn <b>Không hạn chế</b>.</li><li>Mở màn đa nhiệm, kéo ô Waze xuống cho hiện biểu tượng ổ khoá. Làm tương tự với DriveTV.</li></ol></details>
+          <details><summary>Đổi điện thoại mới thì sao?</summary><p>Nhắn mình gỡ máy cũ khỏi bản quyền, rồi đăng nhập cùng tài khoản Google trên máy mới là xài tiếp.</p></details>
+          <details><summary>Có ảnh hưởng app ngân hàng, VNeID không?</summary><p>Không dùng chia đôi màn hình thì không ảnh hưởng gì. Có dùng thì lúc bật chế độ nhà phát triển, một số app ngân hàng và VNeID có thể không mở được. Xem <a href="#chia-doi">phần lưu ý</a>.</p></details>
         </div>
       </div>
     </div>
@@ -702,15 +791,11 @@
 </div>
   <section class="gutter" id="cta">
     <div class="wrap">
-      <div class="cta box">
-        <svg class="spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
-        <svg class="spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z"/></svg>
-        <span class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24,0.5a23.5,23.5 0,1 1,0 47.0a23.5,23.5 0,1 1,0 -47.0z" fill="#FFFFFF"/><path d="M24,2.5a21.5,21.5 0,1 1,0 43.0a21.5,21.5 0,1 1,0 -43.0z" fill="#FF8A00"/><path d="M14,16h13a3,3 0,0 1,3,3v6a3,3 0,0 1,-3,3h-13a3,3 0,0 1,-3,-3v-6a3,3 0,0 1,3,-3z" fill="#FFFFFF"/><path d="M30,18.5L37,16V28L30,25.5z" fill="#FFFFFF"/><path d="M16.5,19.8a2.2,2.2 0,1 1,0 4.4a2.2,2.2 0,1 1,0 -4.4z" fill="#FF8A00"/><path d="M20.5,28V35" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5,34.5h8a1.5,1.5 0,0 1,1.5,1.5v0a1.5,1.5 0,0 1,-1.5,1.5h-8a1.5,1.5 0,0 1,-1.5,-1.5v-0a1.5,1.5 0,0 1,1.5,-1.5z" fill="#FFFFFF"/></svg></span>
-        <span class="tag">Dùng thử miễn phí</span>
-        <h2>Cài thử miễn phí <span data-trial>3</span> ngày</h2>
-        <p>Bạn cứ dùng thử trước. Thấy hợp thì mua bản quyền <span data-price>200.000đ</span>, chỉ trả một lần.</p>
-        <a class="btn dark" href="#cach-mua">Nhắn mình để cài app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <div class="checks"><span>Không cần root</span><span>Cài từ Google Play</span><span>Khoá máy vẫn chạy</span></div>
+      <div class="cta">
+        <h2>Dùng thử <span data-trial>3</span> ngày, xem có hợp xe và điện thoại của bạn không</h2>
+        <p>Thấy ổn thì thanh toán <span data-price>200.000đ</span> một lần, xài vĩnh viễn.</p>
+        <a class="btn primary" href="#cach-mua">Nhắn mình để cài app <svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+        <p class="checks">Không cần root, không phải mở màn hình điện thoại suốt. Khoá máy vẫn xài bình thường, đỡ tốn pin, màn hình cũng không bị mòn.</p>
       </div>
     </div>
   </section>
@@ -718,10 +803,10 @@
 
 <footer class="gutter">
   <div class="wrap">
-    <p><b>NTV DriveTV</b> · bản 1.0.0</p>
-    <p>Chỉ xem video khi xe dừng. Tuân thủ luật giao thông và luôn quan sát đường.</p>
-    <p>NTV DriveTV không liên quan và không được Google, YouTube, Waze hay nhóm phát triển Waze Mod bảo trợ. Các tên này chỉ dùng để mô tả khả năng tương thích.</p>
-    <p>Phim trong ảnh minh hoạ: Big Buck Bunny, © Blender Foundation, giấy phép CC BY 3.0. Ảnh màn hình chụp trên bộ giả lập màn hình xe, số liệu tốc độ là cảnh mẫu.</p>
+    <p><b>NTV DriveTV</b> · bản 1.4.5</p>
+    <p>Chỉ xem video khi xe đã dừng. Đang lái thì mắt nhìn đường.</p>
+    <p>NTV DriveTV không thuộc Google, YouTube, Waze hay nhóm làm Waze Mod, cũng không được các bên này hậu thuẫn. Các tên này chỉ dùng để nói app chạy cùng với chúng.</p>
+    <p>Phim trong ảnh minh hoạ: Big Buck Bunny, © Blender Foundation, giấy phép CC BY 3.0. Ảnh màn hình chụp trên bộ giả lập màn xe, số liệu tốc độ là số mẫu.</p>
   </div>
 </footer>
 
@@ -809,6 +894,14 @@
     document.querySelectorAll("#nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
+    // Nút đổi giao diện sáng / tối
+    var themeBtn = document.querySelector(".theme-btn");
+    function themeLabel() { themeBtn.setAttribute("aria-label", window.DRIVETV_THEME.get() === "light" ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng"); }
+    if (themeBtn && window.DRIVETV_THEME) {
+      themeLabel();
+      themeBtn.addEventListener("click", function () { window.DRIVETV_THEME.set(window.DRIVETV_THEME.get() === "light" ? "dark" : "light"); themeLabel(); });
+    }
+
     // Chọn loại màn hình xe
     var tabs = document.querySelectorAll("[data-tab]");
     tabs.forEach(function (t) {
@@ -824,7 +917,8 @@
       c.terms.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; list.appendChild(li); });
       terms.hidden = false;
     }
-    if (c.bank) document.getElementById("bank-line").textContent = c.bank + ". Nội dung chuyển khoản bạn ghi email của mình giúp mình nhé.";
+    if (c.bank) document.getElementById("bank-line").textContent = c.bank + ". Quét mã xong gõ số tiền " + (c.price || "") + ", nội dung ghi \"NTV DriveTV\" kèm email Google của bạn để mình biết kích hoạt cho ai.";
+    if (c.qr) { var qr = document.getElementById("qr"); qr.href = c.qr; qr.querySelector("img").src = c.qr; qr.hidden = false; }
 
     var box = document.getElementById("contact");
     function add(label, value, href) {
