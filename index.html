@@ -151,7 +151,7 @@
   .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 64px; align-items: end; }
   .eyebrow { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
   .hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.15; letter-spacing: -0.02em; }
-  .hero .lede { color: var(--text-2); font-size: 18px; line-height: 1.7; max-width: 36rem; }
+  .hero .lede { color: var(--text-2); font-size: 18px; line-height: 1.7; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
   /* Ảnh màn xe ngay dưới hero */
@@ -173,8 +173,9 @@
   section.block { padding-block: 128px 0; }
   section.block.first { padding-top: 64px; }
   .head-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
-  .head-row p { color: var(--text-2); font-size: 17px; max-width: 36rem; }
-  .head { display: grid; gap: 16px; justify-items: start; margin-bottom: 40px; max-width: 46rem; }
+  .head-row p { color: var(--text-2); font-size: 17px; }
+  .head { display: grid; gap: 16px; justify-items: start; margin-bottom: 40px; }
+  .head > h2 { max-width: 46rem; }
   .head p { color: var(--text-2); font-size: 17px; }
   .note { color: var(--muted); font-size: 14px; }
   .warn { justify-self: stretch; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 12px; padding: 16px 20px; display: grid; gap: 12px; }
@@ -198,16 +199,15 @@
 
   /* Khối hình */
   .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; align-items: stretch; }
-  .split.flip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+  .split.flip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: stretch; }
   .split.flip .visual { order: 2; }
-  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
   .visual { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; align-content: center; }
   .visual img { display: block; width: 100%; height: auto; }
   .visual .dark { background: var(--screen); border-radius: 12px; padding: 8px; }
   .visual .dark img { border-radius: 4px; }
-  .visual.solo { max-width: 880px; margin: 0 auto; }
-  .visual.solo.wide { max-width: 1000px; }
   .bubbles { background: var(--screen); border-radius: 12px; padding: 32px 24px; display: grid; gap: 24px; justify-items: center; }
+  .bubbles img { max-width: 832px; }
   .bubbles .v { max-width: 480px; }
 
   ol.howto { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: h; color: var(--text-2); }
@@ -223,7 +223,7 @@
   .phones figcaption b { font-size: 16px; }
 
   /* Cần có */
-  .reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .reqs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
   .req { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; align-content: start; }
   .req > b { font-size: 16px; }
   .req p { color: var(--text-2); font-size: 14px; }
@@ -243,16 +243,16 @@
   .panel figcaption { font-size: 14px; font-weight: 500; color: var(--text-2); }
   .panel .note { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--line); }
   .fineprint { font-size: 13px; color: var(--muted); margin-top: 16px; }
-  .promo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .promo a { display: grid; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text-2); font-size: 14px; text-decoration: none; transition: border-color 150ms var(--ease); }
+  .promo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .promo a { display: grid; grid-template-rows: 1fr auto; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: var(--text-2); font-size: 14px; text-decoration: none; transition: border-color 150ms var(--ease); }
   .promo a:hover { border-color: var(--line-2); color: var(--text); }
-  .promo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .promo img { display: block; width: 100%; height: auto; border-radius: 4px; align-self: center; }
   .promo span { padding: 0 4px 4px; }
 
   /* Giá + cách mua */
-  .pricing { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+  .pricing { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: stretch; }
   .plan, .buy { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: grid; gap: 24px; }
-  .plan { justify-items: start; }
+  .plan { justify-items: start; align-content: start; }
   .plan > ul { justify-self: stretch; }
   .plan .amount { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; }
   .plan .amount b { font-size: clamp(2.5rem, 5vw, 3.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -335,13 +335,15 @@
   @media (max-width: 980px) {
     .hero-top, .split, .split.flip, .split.even, .pricing, .head-row, .fcard.duo { grid-template-columns: minmax(0, 1fr); }
     .split.flip .visual { order: 0; }
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
     .fcard.wide { grid-column: 1 / -1; }
     .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .faq { grid-template-columns: minmax(0, 1fr); }
-    .panel.three:not(.tall):not(.wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reqs { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .req:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
+    .reqs { grid-template-columns: minmax(0, 1fr); }
     .hero { padding-top: 48px; }
     .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
     .hero .lede { font-size: 17px; }
