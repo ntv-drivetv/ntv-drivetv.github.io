@@ -57,6 +57,8 @@
     --text-2: #A9AFBD;
     --muted: #7C8497;
     --red: #D2392F;
+    --accent: #13893F;
+    --accent-press: #0F7034;
     --red-press: #B9322A;
     --red-ink: #FF8A7F;
     --header: rgba(11, 14, 20, 0.88);
@@ -122,8 +124,9 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent; font: 500 15px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease); }
   .btn:active { transform: scale(0.98); }
   .btn .i { width: 18px; height: 18px; }
-  .btn.primary { background: var(--red); color: #FFFFFF; }
-  .btn.primary:hover { background: var(--red-press); }
+  /* Nút chính xanh lá = màu chủ đạo của app (2026-12-14). Đỏ chỉ còn ở logo (trùng biểu tượng app) và viền biển tốc độ. */
+  .btn.primary { background: var(--accent); color: #FFFFFF; }
+  .btn.primary:hover { background: var(--accent-press); }
   .btn.secondary { background: var(--raised); color: var(--text); border-color: var(--line); }
   .btn.secondary:hover { border-color: var(--line-2); }
   .btn.sm { height: 36px; padding: 0 16px; border-radius: 8px; font-size: 14px; }
@@ -512,7 +515,7 @@
         <article class="fcard">
           <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span>
           <h3>Waze báo sai thì ghi lại</h3>
-          <p>Gặp chỗ Waze báo sai tốc độ hay thiếu camera, bấm Báo cáo ngay trên màn xe. Về nhà gửi cho người sửa bản đồ Waze là xong.</p>
+          <p>Gặp chỗ Waze báo sai tốc độ hay thiếu camera, bấm Báo sai ngay trên màn xe. Về nhà gửi cho người sửa bản đồ Waze là xong.</p>
         </article>
         <article class="fcard wide duo">
           <div class="copy">
@@ -552,7 +555,11 @@
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Tuỳ chỉnh dễ dàng ngay trên màn hình xe</h2><p>Bấm nút bánh răng xanh (kéo đặt đâu trên màn cũng được) là ra menu: về trang chủ YouTube, tải lại, bật tắt bong bóng, chia đôi màn hình. Vào Cài đặt để đổi kiểu, cỡ bong bóng và giao diện YouTube. Xe có núm xoay hay phím bấm cũng xài được.</p></div>
+      <div class="head"><h2>Tuỳ chỉnh dễ dàng ngay trên màn hình xe</h2><p>Bấm nút bánh răng xanh (kéo đặt đâu trên màn cũng được) là ra thanh nhanh: tìm bằng giọng nói, chỉ nghe tiếng (tắt video cho đỡ tốn 4G/5G), bật tắt bong bóng, báo sai bản đồ, chia đôi màn hình. Ô nào đang bật thì sáng viền xanh. Muốn thanh này luôn nằm sẵn thì chọn "Luôn hiện" trong app điện thoại: thanh nổi ở mép, video vẫn đủ khổ. Vào Cài đặt để chọn chất lượng video, kiểu YouTube, kiểu, cỡ và nội dung bong bóng; chạm là đổi ngay, giống hệt trong app điện thoại. Xe có núm xoay hay phím bấm cũng xài được.</p></div>
+      <div class="split even">
+        <div class="visual"><div class="dark"><img src="img/car-menu.jpg" width="640" height="360" loading="lazy" alt="Thanh nhanh trên màn xe (chế độ đêm, đang chia đôi): Tìm bằng giọng nói, Chỉ nghe tiếng, Bong bóng đang bật, Báo sai, Chia đôi đang bật, Cài đặt."></div></div>
+        <div class="visual"><div class="dark"><img src="img/car-settings.jpg" width="640" height="360" loading="lazy" alt="Trang Cài đặt trên xe: nội dung bong bóng chọn bằng hình (Đầy đủ, Ẩn tốc độ xe, Ẩn cảnh báo, Chỉ biển), chọn app cạnh YouTube (Waze, Maps) và bên trái hoặc phải, nút Trang lưu sẵn, Tải lại, Báo lỗi app."></div></div>
+      </div>
     </div>
   </section>
 
@@ -562,8 +569,8 @@
         <h2>Gặp chỗ Waze sai thì báo cáo rồi sửa, góp cho cộng đồng</h2>
         <p>Bản đồ Waze do chính người dùng cập nhật nên có chỗ còn sai, kiểu đường đã đổi biển 60 mà Waze vẫn báo 50. Đi ngang chỗ sai thì bấm ghi lại, về nhà tự sửa hoặc gửi người sửa.</p>
         <ol class="howto">
-          <li><b>Trên xe, bấm Báo cáo</b> (trên bong bóng hoặc trong menu), chọn loại lỗi. App tự lưu vị trí, tốc độ, biển đang báo và tên đường.</li>
-          <li><b>Về nhà, mở mục Báo cáo bản đồ</b> trên điện thoại để xem lại.</li>
+          <li><b>Trên xe, bấm Báo sai</b> (nút bánh răng → Báo sai, hoặc nút Báo sai trên bong bóng), chọn loại lỗi. App tự lưu vị trí, tốc độ, biển đang báo và tên đường.</li>
+          <li><b>Về nhà, mở thẻ Bong bóng → Báo sai bản đồ</b> trong app điện thoại để xem lại.</li>
           <li><b>Xuất file</b> (CSV hoặc GeoJSON) gửi người sửa bản đồ Waze ở khu bạn, hoặc tự vào Waze Map Editor sửa. Sửa xong, lần sau đi qua đó Waze sẽ báo đúng, người đi sau cũng được nhờ.</li>
         </ol>
         <p class="note">Báo cáo nằm trong máy bạn, app không tự gửi đi đâu.</p>
@@ -577,11 +584,11 @@
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Chỉnh trên điện thoại một lần, lên xe khỏi chỉnh</h2></div>
+      <div class="head"><h2>Chỉnh trên điện thoại một lần, lên xe khỏi chỉnh</h2><p>Bốn thẻ: Tổng quan, Bong bóng, Chia đôi, Cài đặt. Giao diện sáng hoặc tối theo điện thoại, hoặc tự chọn trong Cài đặt.</p></div>
       <div class="phones">
-        <figure><img src="img/phone-home.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Tổng quan: việc cần làm có nút làm ngay, ô mở trên xe, danh sách đã sẵn sàng."><figcaption><b>Tổng quan</b>Chỉ hiện việc còn thiếu, có nút làm ngay</figcaption></figure>
-        <figure><img src="img/phone-bubble.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Bong bóng: xem trước bong bóng, bật tắt, chọn kiểu dọc hoặc ngang và cỡ."><figcaption><b>Bong bóng</b>Chọn dọc hay ngang, chọn cỡ, xem trước ngay</figcaption></figure>
-        <figure><img src="img/phone-advanced.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Nâng cao: chia đôi màn hình, tìm bằng giọng nói qua nút Next, tự phát video đầu, hướng rẽ Google Maps."><figcaption><b>Nâng cao</b>Chia đôi màn hình, tìm video bằng giọng nói, hướng rẽ từ Google Maps</figcaption></figure>
+        <figure><img src="img/phone-home.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Tổng quan: việc cần làm có nút làm ngay, ô tìm YouTube và nút Mở trên xe, dòng Đã xong."><figcaption><b>Tổng quan</b>Việc còn thiếu có nút làm ngay; gõ tìm rồi bấm Mở trên xe</figcaption></figure>
+        <figure><img src="img/phone-bubble.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Bong bóng: xem trước bong bóng, công tắc hiện trên xe, kiểu dọc ngang, cỡ, nội dung chọn bằng hình."><figcaption><b>Bong bóng</b>Kiểu, cỡ, nội dung chọn bằng hình, xem trước ngay</figcaption></figure>
+        <figure><img src="img/phone-split.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Chia đôi: chỉ dành cho màn xe nhỏ, hướng dẫn cài Shizuku, cảnh báo app ngân hàng, chọn app hiện cạnh YouTube."><figcaption><b>Chia đôi</b>4 bước đánh số, chọn app hiện cạnh YouTube</figcaption></figure>
       </div>
     </div>
   </section>
@@ -630,7 +637,7 @@
             <li><b>Bật Tuỳ chọn nhà phát triển</b>: Cài đặt → Thông tin điện thoại → Thông tin phần mềm → chạm <b>Số hiệu bản tạo</b> 7 lần (Xiaomi: chạm <b>Phiên bản MIUI / HyperOS</b> 7 lần; máy khác: tìm "Số hiệu bản tạo" trong Cài đặt). Máy báo "Đã bật chế độ nhà phát triển" là được.</li>
             <li><b>Ghép nối Shizuku</b> (lần đầu, cần Wi-Fi): mở Shizuku → mục <b>Bắt đầu qua Gỡ lỗi không dây</b> → <b>Ghép nối</b> (Pairing). Shizuku sẽ hiện một thông báo chờ nhập mã. Tiếp theo vào Cài đặt → Tuỳ chọn nhà phát triển → <b>Gỡ lỗi không dây</b> → bật → <b>Ghép nối thiết bị bằng mã ghép nối</b>. Kéo thanh thông báo xuống, nhập mã 6 số vào ô của Shizuku.</li>
             <li><b>Bật Shizuku</b>: quay lại Shizuku → <b>Bắt đầu</b> (Start). Thấy dòng "Shizuku đang chạy" là xong.</li>
-            <li><b>Mở NTV DriveTV</b> → thẻ <b>Nâng cao</b> → <b>Chia đôi màn hình</b>. Ở bước "Cho DriveTV dùng Shizuku" bấm <b>Cho phép</b> → <b>Cho phép mọi lúc</b>. Bật <b>"Bật chia đôi màn hình"</b> và chọn app mở cạnh YouTube (tối đa 4, nên dùng Waze).</li>
+            <li><b>Mở NTV DriveTV</b> → thẻ <b>Chia đôi</b>. Ở bước "Cho DriveTV dùng Shizuku" bấm <b>Cho phép</b> → <b>Cho phép mọi lúc</b>. Bật <b>"Bật chia đôi màn hình"</b> và chọn app mở cạnh YouTube (tối đa 4; có sẵn Waze và Google Maps). Dùng Google Maps thì trên xe mở một app bản đồ khác trước (Waze, Vietmap Live, GOFA…) rồi mới mở NTV DriveTV, nếu không Android Auto có thể tự chuyển cả màn xe sang Google Maps của nó.</li>
             <li><b>Lên xe</b>: mở DriveTV → <b>nút bánh răng xanh</b> → <b>Chia đôi</b>. Muốn chỉnh cỡ, đổi bên trái phải hay đổi app thì vào nút bánh răng → <b>Cài đặt</b>.</li>
           </ol>
         </div>
@@ -776,11 +783,11 @@
           <details><summary>Có phải root máy không?</summary><p>Không cần root, cũng khỏi bật chế độ nhà phát triển. Chỉ <a href="#chia-doi">Chia đôi màn hình</a> mới cần Shizuku và chế độ này, muốn dùng thì bật.</p></details>
           <details><summary>Sao tìm trên CH Play không thấy app?</summary><p>Vì app chỉ cài được khi email của bạn có trong danh sách. Nhắn mình email Google, mình thêm vào rồi gửi link cho.</p></details>
           <details><summary>Dùng thử mấy ngày? Hết hạn có bị tắt giữa đường không?</summary><p><span data-trial>3</span> ngày. Đang chạy mà hết hạn thì app không tắt ngang đâu, lần cắm xe sau mới báo.</p></details>
-          <details><summary>Bong bóng lấy tốc độ từ đâu, có chuẩn không?</summary><p>Lấy từ Waze Mod trên điện thoại, Waze báo sao bong bóng báo vậy. Bản đồ Waze đôi chỗ còn sai, gặp thì bấm Báo cáo ghi lại. Không có Waze Mod thì vẫn xem YouTube, tắt bong bóng đi cho gọn.</p></details>
+          <details><summary>Bong bóng lấy tốc độ từ đâu, có chuẩn không?</summary><p>Lấy từ Waze Mod trên điện thoại, Waze báo sao bong bóng báo vậy. Bản đồ Waze đôi chỗ còn sai, gặp thì bấm Báo sai ghi lại. Không có Waze Mod thì vẫn xem YouTube, tắt bong bóng đi cho gọn.</p></details>
         </div>
         <div>
           <details><summary>Có quảng cáo không?</summary><p>App không chặn quảng cáo. Tài khoản có YouTube Premium là hết quảng cáo.</p></details>
-          <details><summary>Chỉ đường bằng Google Maps thì bong bóng có hiện chỗ rẽ không?</summary><p>Có. Vào thẻ Nâng cao bật mục hướng rẽ Google Maps, app sẽ xin quyền "Truy cập thông báo" để lấy mũi tên rẽ. Giới hạn tốc độ và camera thì vẫn lấy từ Waze Mod.</p></details>
+          <details><summary>Chỉ đường bằng Google Maps thì bong bóng có hiện chỗ rẽ không?</summary><p>Có. Vào thẻ Cài đặt → Màn xe, bật mục hướng rẽ Google Maps, app sẽ xin quyền "Truy cập thông báo" để lấy mũi tên rẽ. Giới hạn tốc độ và camera thì vẫn lấy từ Waze Mod.</p></details>
           <details><summary>Khoá điện thoại bỏ túi có chạy không?</summary><p>Có. Cứ khoá máy bỏ túi cho đỡ nóng, video và bong bóng trên xe vẫn chạy.</p></details>
           <details><summary>Máy Xiaomi, OPPO, vivo khoá máy là bong bóng mất tốc độ?</summary><p>Mấy máy này hay tự tắt Waze và DriveTV khi khoá máy để tiết kiệm pin, màn xe sẽ hiện "Waze Mod bị tắt khi khoá máy". Ở thẻ Tổng quan trong app, hàng "Chạy nền" / "MIUI" mở thẳng tới chỗ cần chỉnh.</p><ol><li>Vào Cài đặt → Ứng dụng, mở lần lượt <b>Waze</b>, <b>NTV DriveTV</b>, <b>Google Maps</b>, <b>Android Auto</b>, bật <b>Tự khởi chạy</b> và ở mục <b>Tiết kiệm pin</b> chọn <b>Không hạn chế</b>.</li><li>Mở màn đa nhiệm, kéo ô Waze xuống cho hiện biểu tượng ổ khoá. Làm tương tự với DriveTV.</li></ol></details>
           <details><summary>Đổi điện thoại mới thì sao?</summary><p>Nhắn mình gỡ máy cũ khỏi bản quyền, rồi đăng nhập cùng tài khoản Google trên máy mới là xài tiếp.</p></details>
@@ -808,7 +815,7 @@
     <p><b>NTV DriveTV</b> · bản 1.4.5</p>
     <p>Chỉ xem video khi xe đã dừng. Đang lái thì mắt nhìn đường.</p>
     <p>NTV DriveTV không thuộc Google, YouTube, Waze hay nhóm làm Waze Mod, cũng không được các bên này hậu thuẫn. Các tên này chỉ dùng để nói app chạy cùng với chúng.</p>
-    <p>Phim trong ảnh minh hoạ: Big Buck Bunny, © Blender Foundation, giấy phép CC BY 3.0. Ảnh màn hình chụp trên bộ giả lập màn xe, số liệu tốc độ là số mẫu.</p>
+    <p>Phim trong ảnh minh hoạ: Sintel và Big Buck Bunny, © Blender Foundation, giấy phép CC BY 3.0. Ảnh màn hình chụp trên bộ giả lập màn xe, số liệu tốc độ là số mẫu.</p>
   </div>
 </footer>
 
