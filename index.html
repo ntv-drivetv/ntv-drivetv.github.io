@@ -212,7 +212,7 @@
   .dash-points li { display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); color: var(--text-2); font-size: 14px; line-height: 1.5; }
   .dash-points b { font-size: 16px; line-height: 1.35; }
   .dash-points .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-tonal); color: var(--accent-ink); margin-bottom: 6px; }
-  .sizes { display: grid; grid-template-columns: minmax(0, 1.4223fr) minmax(0, 1.04fr) minmax(0, 0.8108fr); gap: 16px; align-items: end; }
+  .sizes { display: grid; grid-template-columns: minmax(0, 2.1622fr) minmax(0, 1.04fr); gap: 16px; align-items: end; }
   .sizes figure { margin: 0; display: grid; gap: 12px; }
   .sizes .frame { background: var(--screen); border-radius: 18px; padding: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); }
   .sizes img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -434,8 +434,7 @@
     .dash-points { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 8px; }
     .dash-points li { padding: 16px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
     .dash-points .ic { grid-row: span 2; margin-bottom: 0; }
-    .sizes { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.8108fr); gap: 12px; }
-    .sizes .s-8in { display: none; }
+    .sizes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .sizes .frame { padding: 4px; border-radius: 14px; }
     .sizes img { border-radius: 10px; }
     .head.sub-head { margin-top: 56px; }
@@ -597,12 +596,12 @@
         </div>
       </div>
       <div class="screen-frame">
-        <picture><source data-dash-img media="(max-width: 640px)" srcset="img/bang-lai-8in-nav-toi.jpg" width="842" height="592"><img data-dash-img src="img/bang-lai-wide-nav-toi.jpg" width="1184" height="500" loading="lazy" alt="Bảng lái kính mờ trên màn xe rộng: biển giới hạn 60 thật to, đang chạy 58 km/h, hình xe và biển số 51H-123.45; rẽ phải 250 m vào Võ Nguyên Giáp, làn phải được tô; cảnh báo đổi tốc độ lên 80 sau 700 m và cảnh sát 1,5 km; điểm đến lúc 20:49, còn 35 phút, 14 km; bài đang nghe trên YouTube; hành trình 1 giờ 05 đã lái, 62 km, 120 MB; đồng hồ 18:38; hàng nút Xem video, YouTube Music, Chia đôi, Sửa."></picture>
+        <picture><source data-dash-img media="(max-width: 640px)" srcset="img/bang-lai-1280-nav-toi.jpg" width="1280" height="592"><img data-dash-img src="img/bang-lai-wide-nav-toi.jpg" width="1184" height="500" loading="lazy" alt="Bảng lái kính mờ trên màn xe rộng: biển giới hạn 60 thật to, đang chạy 58 km/h, hình xe, biển số 51H-123.45 và tên xe; rẽ phải 250 m vào Võ Nguyên Giáp, làn phải được tô; cảnh báo đổi tốc độ lên 80 sau 700 m và kẹt xe 1,5 km; điểm đến lúc 20:49, còn 35 phút, 14 km; bài đang nghe trên YouTube; hành trình 1 giờ 05 đã lái, 62 km, 120 MB; đồng hồ 18:38; hàng nút Xem video, YouTube Music, Chia đôi, Sửa."></picture>
       </div>
       <ul class="dash-points">
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><b>Biển tốc độ thật to</b>Biển giới hạn chiếm cả thẻ, tốc độ xe ngay dưới. Liếc nửa giây là biết.</li>
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg></span><b>Chỗ rẽ và làn đường</b>Mũi tên, khoảng cách, tên đường, làn nên đi và chỗ rẽ "Sau đó".</li>
-        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><b>Cảnh báo phía trước</b>Đổi tốc độ, cảnh sát, camera, đèn đỏ lấy từ Waze Mod, cái gần nhất nằm trên.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><b>Cảnh báo phía trước</b>Đổi tốc độ, kẹt xe, chướng ngại trên đường lấy từ Waze Mod, cái gần nhất nằm trên.</li>
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Điểm đến</b>Mấy giờ tới nơi, còn bao nhiêu phút, bao nhiêu km.</li>
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg></span><b>Bài đang nghe</b>Tên bài, ca sĩ, vạch tiến độ, nút phát, bài kế, bài trước. Nút trên vô-lăng vẫn dùng được.</li>
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><b>Hành trình</b>Đã lái bao lâu, đi bao nhiêu km, tốn bao nhiêu dữ liệu 4G. Kèm đồng hồ và lời chào theo buổi.</li>
@@ -610,15 +609,14 @@
         <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></span><b>Google Maps cũng có chỗ rẽ</b>Dẫn đường bằng Google Maps là bảng lái hiện chỗ rẽ, giờ đến, kể cả khi chưa mở Waze Mod.</li>
       </ul>
 
-      <div class="head sub-head"><h3>Vừa mọi cỡ màn xe</h3><p>Bảng lái tự xếp lại theo màn: màn 7–9 inch, màn chia đôi kiểu mới của Android Auto, hay nửa màn khi bạn chia đôi YouTube với bản đồ.</p></div>
+      <div class="head sub-head"><h3>Vừa mọi cỡ màn xe</h3><p>Bảng lái tự xếp lại theo màn: màn 8 inch phổ biến, màn rộng, hay ô lớn của màn chia đôi kiểu mới trên Android Auto.</p></div>
       <div class="sizes">
-        <figure class="s-8in"><div class="frame"><img data-dash-img src="img/bang-lai-8in-nav-toi.jpg" width="842" height="592" loading="lazy" alt="Bảng lái trên màn 8 inch: biển 60, tốc độ 58 km/h, đã lái 1 giờ 05, 62 km, 120 MB; rẽ phải 250 m kèm làn; cảnh báo đổi tốc độ và cảnh sát; điểm đến 20:49; thanh dưới có nút Xem video và bài đang nghe."></div><figcaption>Màn 7 – 9 inch</figcaption></figure>
+        <figure class="s-8in"><div class="frame"><img data-dash-img src="img/bang-lai-1280-home-toi.jpg" width="1280" height="592" loading="lazy" alt="Bảng lái trên màn 8 inch lúc vừa nối xe: biển 60, xe và biển số 51H-123.45, chỗ rẽ 250 m kèm làn, cảnh báo đổi tốc độ và kẹt xe, điểm đến 20:49, bài đang nghe, hành trình, đồng hồ; thanh dưới có nút YouTube và Chia đôi."></div><figcaption>Màn 8 inch, vừa nối xe</figcaption></figure>
         <figure><div class="frame"><img data-dash-img src="img/bang-lai-coolwalk-nav-toi.jpg" width="520" height="500" loading="lazy" alt="Bảng lái trong ô lớn của màn chia đôi kiểu mới: biển 60, xe và biển số, chỗ rẽ, cảnh báo, điểm đến, bài đang nghe, hành trình."></div><figcaption>Màn chia đôi kiểu mới</figcaption></figure>
-        <figure><div class="frame"><img data-dash-img src="img/bang-lai-half-nav-toi.jpg" width="480" height="592" loading="lazy" alt="Bảng lái gọn trong nửa màn khi chia đôi: biển 60, chỗ rẽ 250 m kèm làn, cảnh báo, điểm đến 20:49."></div><figcaption>Nửa màn khi chia đôi</figcaption></figure>
       </div>
 
       <div class="split even dash-gap">
-        <div class="visual"><div class="dark"><img data-dash-img src="img/bang-lai-8in-edit-toi.jpg" width="842" height="592" loading="lazy" alt="Bảng lái ở chế độ sửa: mỗi thẻ có viền xanh, nút trừ đỏ để ẩn, nút mũi tên để đổi cỡ, nhãn như Tốc độ · Cao, Dẫn đường · Rộng; thanh dưới ghi Kéo thẻ để đổi chỗ, nút Mặc định và Xong."></div></div>
+        <div class="visual"><div class="dark"><img data-dash-img src="img/bang-lai-1280-edit-toi.jpg" width="1280" height="592" loading="lazy" alt="Bảng lái ở chế độ sửa: mỗi thẻ có viền xanh, nút trừ đỏ để ẩn, nút mũi tên để đổi cỡ, nhãn như Tốc độ · Cao, Dẫn đường · Rộng; thanh dưới ghi Kéo thẻ để đổi chỗ, nút Mặc định và Xong."></div></div>
         <article class="fcard">
           <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span>
           <h3>Tự sắp xếp theo ý mình</h3>
