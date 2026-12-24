@@ -202,6 +202,30 @@
   .legend .fig { display: flex; align-items: center; gap: 8px; min-height: 32px; color: var(--text); font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .legend .fig .i { color: var(--accent-ink); }
 
+  /* Bảng lái kính mờ (1.7.0) */
+  .head > .eyebrow { margin-bottom: 0; }
+  .head.sub-head { margin: 72px 0 24px; gap: 12px; }
+  .head.sub-head h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+  .dash-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+  .dash-bar p { color: var(--muted); font-size: 14px; }
+  .dash-points { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .dash-points li { display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); color: var(--text-2); font-size: 14px; line-height: 1.5; }
+  .dash-points b { font-size: 16px; line-height: 1.35; }
+  .dash-points .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-tonal); color: var(--accent-ink); margin-bottom: 6px; }
+  .sizes { display: grid; grid-template-columns: minmax(0, 1.4223fr) minmax(0, 1.04fr) minmax(0, 0.8108fr); gap: 16px; align-items: end; }
+  .sizes figure { margin: 0; display: grid; gap: 12px; }
+  .sizes .frame { background: var(--screen); border-radius: 18px; padding: 6px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); }
+  .sizes img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .sizes figcaption { font-size: 14px; font-weight: 600; color: var(--text-2); padding: 0 4px; }
+  .dash-gap { margin-top: 72px; }
+  .dash-cards { margin-top: 16px; }
+  .fcard ul.ticks { margin: 4px 0; }
+  ol.seq { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  ol.seq li { display: inline-flex; white-space: nowrap; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; line-height: 1.3; }
+  ol.seq li + li::before { content: "→"; color: var(--muted); font-weight: 500; }
+  ol.seq span { padding: 6px 11px; border-radius: 9999px; background: var(--raised); color: var(--text); }
+  ol.seq li:nth-child(2) span { background: var(--accent-tonal); color: var(--accent-ink); }
+
   /* Phần nội dung */
   section.block { padding-block: 128px 0; }
   section.block.first { padding-top: 72px; }
@@ -385,6 +409,8 @@
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
     .fcard.wide { grid-column: 1 / -1; }
     .legend { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dash-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dash-cards .fcard:last-child { grid-column: 1 / -1; }
     .faq { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .reqs { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .req:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -404,6 +430,16 @@
     .screen-frame img { border-radius: 10px; }
     .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .legend li { padding: 14px; }
+    .dash-bar .seg { width: 100%; }
+    .dash-points { grid-template-columns: minmax(0, 1fr); margin-top: 24px; gap: 8px; }
+    .dash-points li { padding: 16px; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; }
+    .dash-points .ic { grid-row: span 2; margin-bottom: 0; }
+    .sizes { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.8108fr); gap: 12px; }
+    .sizes .s-8in { display: none; }
+    .sizes .frame { padding: 4px; border-radius: 14px; }
+    .sizes img { border-radius: 10px; }
+    .head.sub-head { margin-top: 56px; }
+    .dash-gap { margin-top: 56px; }
     section.block { padding-top: 80px; }
     section.block.first { padding-top: 48px; }
     .cards, .phones, .promo { grid-template-columns: minmax(0, 1fr); }
@@ -414,6 +450,10 @@
     .visual { padding: 14px; border-radius: 20px; }
     .bubbles { padding: 20px 12px; gap: 16px; }
     .cta { margin-top: 96px; padding: 56px 20px; border-radius: 24px; }
+  }
+  @media (min-width: 1101px) and (max-width: 1260px) {
+    nav.links > a { padding: 8px 9px; font-size: 13.5px; }
+    header.top .wrap { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-top > *, .screen { animation: none; }
@@ -439,6 +479,10 @@
     <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></symbol>
     <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
   </defs>
 </svg>
@@ -486,6 +530,7 @@
       <a href="#man-hinh" data-nav="man-hinh">Màn hình xe</a>
       <a href="#bang-gia" data-nav="bang-gia">Bảng giá</a>
       <a href="#hoi-dap" data-nav="hoi-dap">Hỏi đáp</a>
+      <a href="changelog.html">Nhật ký thay đổi</a>
       <a class="btn primary nav-buy" href="#cach-mua">Dùng thử</a>
     </nav>
     <div class="head-actions">
@@ -534,6 +579,80 @@
           <li><span class="fig"><span class="sign sm">80</span>700 m</span>Sắp đổi biển tốc độ</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="block gutter" id="bang-lai">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Mới ở bản 1.7.0</p>
+        <h2>Bảng lái kính mờ: nối xe là thấy đủ những gì cần liếc</h2>
+        <p>Cắm xe là màn hình mở ngay bảng lái, như cụm đồng hồ thứ hai. Các thẻ kính trên nền núi hoàng hôn (ban đêm) hay trời xanh (ban ngày): biển giới hạn thật to, tốc độ, chỗ rẽ, cảnh báo, giờ đến, bài đang nghe. Muốn xem video thì bấm YouTube hoặc Chia đôi ngay trên bảng. Bật "Chỉ nghe tiếng" cũng về lại bảng lái.</p>
+      </div>
+      <div class="dash-bar">
+        <p>Đang dẫn đường và nghe nhạc</p>
+        <div class="seg" role="group" aria-label="Bảng lái ban đêm hay ban ngày">
+          <button type="button" aria-pressed="true" data-dash="toi">Ban đêm</button>
+          <button type="button" aria-pressed="false" data-dash="sang">Ban ngày</button>
+        </div>
+      </div>
+      <div class="screen-frame">
+        <picture><source data-dash-img media="(max-width: 640px)" srcset="img/bang-lai-8in-nav-toi.jpg" width="842" height="592"><img data-dash-img src="img/bang-lai-wide-nav-toi.jpg" width="1184" height="500" loading="lazy" alt="Bảng lái kính mờ trên màn xe rộng: biển giới hạn 60 thật to, đang chạy 58 km/h, hình xe và biển số 51H-123.45; rẽ phải 250 m vào Võ Nguyên Giáp, làn phải được tô; cảnh báo đổi tốc độ lên 80 sau 700 m và cảnh sát 1,5 km; điểm đến lúc 20:49, còn 35 phút, 14 km; bài đang nghe trên YouTube; hành trình 1 giờ 05 đã lái, 62 km, 120 MB; đồng hồ 18:38; hàng nút Xem video, YouTube Music, Chia đôi, Sửa."></picture>
+      </div>
+      <ul class="dash-points">
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><b>Biển tốc độ thật to</b>Biển giới hạn chiếm cả thẻ, tốc độ xe ngay dưới. Liếc nửa giây là biết.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg></span><b>Chỗ rẽ và làn đường</b>Mũi tên, khoảng cách, tên đường, làn nên đi và chỗ rẽ "Sau đó".</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><b>Cảnh báo phía trước</b>Đổi tốc độ, cảnh sát, camera, đèn đỏ lấy từ Waze Mod, cái gần nhất nằm trên.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Điểm đến</b>Mấy giờ tới nơi, còn bao nhiêu phút, bao nhiêu km.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg></span><b>Bài đang nghe</b>Tên bài, ca sĩ, vạch tiến độ, nút phát, bài kế, bài trước. Nút trên vô-lăng vẫn dùng được.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><b>Hành trình</b>Đã lái bao lâu, đi bao nhiêu km, tốn bao nhiêu dữ liệu 4G. Kèm đồng hồ và lời chào theo buổi.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-car"/></svg></span><b>Xe của bạn</b>Có chỗ cho hình xe và biển số của bạn. Điền ở app điện thoại → Cài đặt → Xe của tôi.</li>
+        <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></span><b>Google Maps cũng có chỗ rẽ</b>Dẫn đường bằng Google Maps là bảng lái hiện chỗ rẽ, giờ đến, kể cả khi chưa mở Waze Mod.</li>
+      </ul>
+
+      <div class="head sub-head"><h3>Vừa mọi cỡ màn xe</h3><p>Bảng lái tự xếp lại theo màn: màn 7–9 inch, màn chia đôi kiểu mới của Android Auto, hay nửa màn khi bạn chia đôi YouTube với bản đồ.</p></div>
+      <div class="sizes">
+        <figure class="s-8in"><div class="frame"><img data-dash-img src="img/bang-lai-8in-nav-toi.jpg" width="842" height="592" loading="lazy" alt="Bảng lái trên màn 8 inch: biển 60, tốc độ 58 km/h, đã lái 1 giờ 05, 62 km, 120 MB; rẽ phải 250 m kèm làn; cảnh báo đổi tốc độ và cảnh sát; điểm đến 20:49; thanh dưới có nút Xem video và bài đang nghe."></div><figcaption>Màn 7 – 9 inch</figcaption></figure>
+        <figure><div class="frame"><img data-dash-img src="img/bang-lai-coolwalk-nav-toi.jpg" width="520" height="500" loading="lazy" alt="Bảng lái trong ô lớn của màn chia đôi kiểu mới: biển 60, xe và biển số, chỗ rẽ, cảnh báo, điểm đến, bài đang nghe, hành trình."></div><figcaption>Màn chia đôi kiểu mới</figcaption></figure>
+        <figure><div class="frame"><img data-dash-img src="img/bang-lai-half-nav-toi.jpg" width="480" height="592" loading="lazy" alt="Bảng lái gọn trong nửa màn khi chia đôi: biển 60, chỗ rẽ 250 m kèm làn, cảnh báo, điểm đến 20:49."></div><figcaption>Nửa màn khi chia đôi</figcaption></figure>
+      </div>
+
+      <div class="split even dash-gap">
+        <div class="visual"><div class="dark"><img data-dash-img src="img/bang-lai-8in-edit-toi.jpg" width="842" height="592" loading="lazy" alt="Bảng lái ở chế độ sửa: mỗi thẻ có viền xanh, nút trừ đỏ để ẩn, nút mũi tên để đổi cỡ, nhãn như Tốc độ · Cao, Dẫn đường · Rộng; thanh dưới ghi Kéo thẻ để đổi chỗ, nút Mặc định và Xong."></div></div>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+          <h3>Tự sắp xếp theo ý mình</h3>
+          <p>Bấm nút bút chì trên bảng lái rồi chỉnh như sắp ứng dụng trên điện thoại.</p>
+          <ul class="ticks">
+            <li>Kéo thẻ để đổi chỗ</li>
+            <li>Bấm dấu trừ để ẩn thẻ không cần, "Thêm" để hiện lại</li>
+            <li>Bấm mũi tên để đổi cỡ thẻ to hay nhỏ</li>
+            <li>Lỡ tay thì bấm "Mặc định", có nút Hoàn tác</li>
+            <li>Sửa được cả khi xe đang chạy, để người ngồi cạnh chỉnh giúp</li>
+          </ul>
+          <p class="note">Đang dẫn đường thì thẻ chỉ đường và điểm đến luôn được giữ chỗ.</p>
+        </article>
+      </div>
+
+      <div class="cards dash-cards">
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <h3>Lời chào khi nối xe, như trên máy bay</h3>
+          <ol class="seq"><li><span>Chuông mở</span></li><li><span>Câu chào</span></li><li><span>Chuông kết</span></li></ol>
+          <p>Nghe tiếng chuông sân bay, rồi tới câu chào, rồi chuông kết. Chọn câu có sẵn, như "Kính chào quý khách, chúc quý khách thượng lộ bình an", tự nhập lời chào của bạn, hoặc Tắt. Mỗi chuyến chỉ chào một lần. Chỉnh ở app điện thoại → Cài đặt → Câu chào khi nối xe.</p>
+        </article>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-turn"/></svg></span>
+          <h3>Chỉ đường Google Maps, bật sẵn</h3>
+          <p>Cài app xong là đã bật hướng rẽ Google Maps. Bảng lái hiện chỗ rẽ và giờ đến cả khi chưa mở Waze Mod. Chưa cho phép đọc thông báo thì thẻ Tổng quan trong app nhắc, bấm một cái là xong.</p>
+        </article>
+        <article class="fcard">
+          <span class="ic"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></span>
+          <h3>Một chỗ chỉnh sáng / tối</h3>
+          <p>Cài đặt → Giao diện: Tự động, Sáng hoặc Tối, dùng chung cho điện thoại và màn xe. Để Tự động thì điện thoại theo máy, màn xe theo ngày đêm của xe.</p>
+        </article>
+      </div>
+      <p class="fineprint">Xem mọi điểm mới qua từng bản ở <a href="changelog.html">Nhật ký thay đổi</a>.</p>
     </div>
   </section>
 
@@ -605,7 +724,7 @@
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Tuỳ chỉnh dễ dàng ngay trên màn hình xe</h2><p>Bấm nút bánh răng xanh (kéo đặt đâu trên màn cũng được) là ra thanh nhanh: tìm bằng giọng nói, chỉ nghe tiếng (tắt video cho đỡ tốn 4G/5G), bật tắt bong bóng, báo sai bản đồ, chia đôi màn hình. Ô nào đang bật thì sáng viền xanh. Muốn thanh này luôn nằm sẵn thì chọn "Luôn hiện" trong app điện thoại: thanh nổi ở mép, video vẫn đủ khổ. Vào Cài đặt để chọn chất lượng video, kiểu YouTube, kiểu, cỡ và nội dung bong bóng; chạm là đổi ngay, giống hệt trong app điện thoại. Xe có núm xoay hay phím bấm cũng xài được.</p></div>
+      <div class="head"><h2>Tuỳ chỉnh dễ dàng ngay trên màn hình xe</h2><p>Bấm nút bánh răng xanh (kéo đặt đâu trên màn cũng được) là ra thanh nhanh: tìm bằng giọng nói, chỉ nghe tiếng (tắt video cho đỡ tốn 4G/5G, màn xe về bảng lái), bật tắt bong bóng, báo sai bản đồ, chia đôi màn hình. Ô nào đang bật thì sáng viền xanh. Muốn thanh này luôn nằm sẵn thì chọn "Luôn hiện" trong app điện thoại: thanh nổi ở mép, video vẫn đủ khổ. Vào Cài đặt để chọn chất lượng video, kiểu YouTube, kiểu, cỡ và nội dung bong bóng; chạm là đổi ngay, giống hệt trong app điện thoại. Xe có núm xoay hay phím bấm cũng xài được.</p></div>
       <div class="split even">
         <div class="visual"><div class="dark"><img src="img/car-menu.jpg" width="640" height="360" loading="lazy" alt="Thanh nhanh trên màn xe (chế độ đêm, đang chia đôi): Tìm bằng giọng nói, Chỉ nghe tiếng, Bong bóng đang bật, Báo sai, Chia đôi đang bật, Cài đặt."></div></div>
         <div class="visual"><div class="dark"><img src="img/car-settings.jpg" width="640" height="360" loading="lazy" alt="Trang Cài đặt trên xe: nội dung bong bóng chọn bằng hình (Đầy đủ, Ẩn tốc độ xe, Ẩn cảnh báo, Chỉ biển), chọn app cạnh YouTube (Waze, Maps) và bên trái hoặc phải, nút Trang lưu sẵn, Tải lại, Báo lỗi app."></div></div>
@@ -634,7 +753,7 @@
 
   <section class="block gutter">
     <div class="wrap">
-      <div class="head"><h2>Chỉnh trên điện thoại một lần, lên xe khỏi chỉnh</h2><p>Bốn thẻ: Tổng quan, Bong bóng, Chia đôi, Cài đặt. Giao diện sáng hoặc tối theo điện thoại, hoặc tự chọn trong Cài đặt.</p></div>
+      <div class="head"><h2>Chỉnh trên điện thoại một lần, lên xe khỏi chỉnh</h2><p>Bốn thẻ: Tổng quan, Bong bóng, Chia đôi, Cài đặt. Một mục Giao diện (Tự động, Sáng, Tối) cho cả điện thoại và màn xe; hình xe, biển số và lời chào khi nối xe cũng chỉnh ở Cài đặt.</p></div>
       <div class="phones">
         <figure><img src="img/phone-home.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Tổng quan: việc cần làm có nút làm ngay, ô tìm YouTube và nút Mở trên xe, dòng Đã xong."><figcaption><b>Tổng quan</b>Việc còn thiếu có nút làm ngay; gõ tìm rồi bấm Mở trên xe</figcaption></figure>
         <figure><img src="img/phone-bubble.jpg" width="540" height="1200" loading="lazy" alt="Thẻ Bong bóng: xem trước bong bóng, công tắc hiện trên xe, kiểu dọc ngang, cỡ, nội dung chọn bằng hình."><figcaption><b>Bong bóng</b>Kiểu, cỡ, nội dung chọn bằng hình, xem trước ngay</figcaption></figure>
@@ -787,6 +906,7 @@
           <ul class="ticks">
             <li>YouTube và trang web trên màn hình Android Auto</li>
             <li>Bong bóng báo tốc độ, chỗ rẽ, làn đường, đèn, camera (cần Waze Mod)</li>
+            <li>Bảng lái kính mờ, tự sắp xếp, lời chào khi nối xe</li>
             <li>Thẻ tốc độ cạnh bản đồ</li>
             <li>Điều khiển bằng nút vô-lăng và giọng nói</li>
             <li>Ghi lại lỗi bản đồ, xuất file CSV và GeoJSON</li>
@@ -837,7 +957,7 @@
         </div>
         <div>
           <details><summary>Có quảng cáo không?</summary><p>App không chặn quảng cáo. Tài khoản có YouTube Premium là hết quảng cáo.</p></details>
-          <details><summary>Chỉ đường bằng Google Maps thì bong bóng có hiện chỗ rẽ không?</summary><p>Có. Vào thẻ Cài đặt → Màn xe, bật mục hướng rẽ Google Maps, app sẽ xin quyền "Truy cập thông báo" để lấy mũi tên rẽ. Giới hạn tốc độ và camera thì vẫn lấy từ Waze Mod.</p></details>
+          <details><summary>Chỉ đường bằng Google Maps thì có hiện chỗ rẽ không?</summary><p>Có, và đã bật sẵn khi cài app. Chỉ cần cho phép "Truy cập thông báo" để app lấy mũi tên rẽ (thẻ Tổng quan nhắc nếu chưa cho). Bảng lái hiện chỗ rẽ và giờ đến của Google Maps cả khi chưa mở Waze Mod; giới hạn tốc độ và camera thì vẫn lấy từ Waze Mod.</p></details>
           <details><summary>Khoá điện thoại bỏ túi có chạy không?</summary><p>Có. Cứ khoá máy bỏ túi cho đỡ nóng, video và bong bóng trên xe vẫn chạy.</p></details>
           <details><summary>Máy Xiaomi, OPPO, vivo khoá máy là bong bóng mất tốc độ?</summary><p>Mấy máy này hay tự tắt Waze và DriveTV khi khoá máy để tiết kiệm pin, màn xe sẽ hiện "Waze Mod bị tắt khi khoá máy". Ở thẻ Tổng quan trong app, hàng "Chạy nền" / "MIUI" mở thẳng tới chỗ cần chỉnh.</p><ol><li>Vào Cài đặt → Ứng dụng, mở lần lượt <b>Waze</b>, <b>NTV DriveTV</b>, <b>Google Maps</b>, <b>Android Auto</b>, bật <b>Tự khởi chạy</b> và ở mục <b>Tiết kiệm pin</b> chọn <b>Không hạn chế</b>.</li><li>Mở màn đa nhiệm, kéo ô Waze xuống cho hiện biểu tượng ổ khoá. Làm tương tự với DriveTV.</li></ol></details>
           <details><summary>Đổi điện thoại mới thì sao?</summary><p>Nhắn mình gỡ máy cũ khỏi bản quyền, rồi đăng nhập cùng tài khoản Google trên máy mới là xài tiếp.</p></details>
@@ -862,7 +982,7 @@
 
 <footer class="gutter">
   <div class="wrap">
-    <p><b>NTV DriveTV</b> · bản 1.6.1</p>
+    <p><b>NTV DriveTV</b> · bản 1.7.0 · <a href="changelog.html">Nhật ký thay đổi</a></p>
     <p>Chỉ xem video khi xe đã dừng. Đang lái thì mắt nhìn đường.</p>
     <p>NTV DriveTV không thuộc Google, YouTube, Waze hay nhóm làm Waze Mod, cũng không được các bên này hậu thuẫn. Các tên này chỉ dùng để nói app chạy cùng với chúng.</p>
     <p>Phim trong ảnh minh hoạ: Sintel và Big Buck Bunny, © Blender Foundation, giấy phép CC BY 3.0. Ảnh màn hình chụp trên bộ giả lập màn xe, số liệu tốc độ là số mẫu.</p>
@@ -895,6 +1015,20 @@
         document.querySelectorAll("[data-shot-img]").forEach(function (i) { i.hidden = i.getAttribute("data-shot-img") !== b.getAttribute("data-shot"); });
       });
     });
+
+    // Bảng lái: ảnh ban đêm / ban ngày (đổi mọi ảnh bảng lái cùng lúc)
+    // Lúc mở trang và khi bấm nút đổi giao diện: theo giao diện trang (sáng → ban ngày).
+    var dashBtns = document.querySelectorAll("[data-dash]");
+    function setDash(mode) {
+      dashBtns.forEach(function (o) { o.setAttribute("aria-pressed", o.getAttribute("data-dash") === mode ? "true" : "false"); });
+      document.querySelectorAll("[data-dash-img]").forEach(function (i) {
+        var attr = i.tagName === "SOURCE" ? "srcset" : "src";
+        i.setAttribute(attr, i.getAttribute(attr).replace(/-(toi|sang)\.jpg$/, "-" + mode + ".jpg"));
+      });
+    }
+    dashBtns.forEach(function (b) { b.addEventListener("click", function () { setDash(b.getAttribute("data-dash")); }); });
+    function dashFromTheme() { if (window.DRIVETV_THEME) setDash(window.DRIVETV_THEME.get() === "light" ? "sang" : "toi"); }
+    dashFromTheme();
 
     // Google Analytics 4: mỗi trang con (#…) tính là một lượt xem trang riêng, đường dẫn /<tên trang>.
     var gaLast = null;
@@ -958,7 +1092,7 @@
     function themeLabel() { themeBtn.setAttribute("aria-label", window.DRIVETV_THEME.get() === "light" ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng"); }
     if (themeBtn && window.DRIVETV_THEME) {
       themeLabel();
-      themeBtn.addEventListener("click", function () { window.DRIVETV_THEME.set(window.DRIVETV_THEME.get() === "light" ? "dark" : "light"); themeLabel(); });
+      themeBtn.addEventListener("click", function () { window.DRIVETV_THEME.set(window.DRIVETV_THEME.get() === "light" ? "dark" : "light"); themeLabel(); dashFromTheme(); });
     }
 
     // Chọn loại màn hình xe

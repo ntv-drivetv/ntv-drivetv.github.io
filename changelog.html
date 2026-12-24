@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nhật ký thay đổi · NTV DriveTV</title>
+<meta name="description" content="Các bản NTV DriveTV từ bản đầu tiên tới bản mới nhất: thêm gì, sửa gì, tóm gọn theo dòng thời gian.">
+<meta property="og:title" content="Nhật ký thay đổi · NTV DriveTV">
+<meta property="og:description" content="Mỗi bản NTV DriveTV thêm gì, sửa gì, tóm gọn theo dòng thời gian.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0E1013" id="theme-color">
+<meta name="color-scheme" content="dark light">
+<script>
+  // Giao diện sáng/tối: lần đầu theo hệ thống; bấm nút ở đầu trang thì nhớ lựa chọn (localStorage "drivetv-theme").
+  // Chạy trong <head> để trang không chớp màu lúc mở.
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("drivetv-theme"); } catch (e) {}
+    var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    function apply(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      var m = document.getElementById("theme-color");
+      if (m) m.setAttribute("content", theme === "light" ? "#F3F5F8" : "#0E1013");
+    }
+    window.DRIVETV_THEME = {
+      get: function () { return document.documentElement.getAttribute("data-theme"); },
+      set: function (theme) { try { localStorage.setItem("drivetv-theme", theme); } catch (e) {} saved = theme; apply(theme); }
+    };
+    apply(saved === "light" || saved === "dark" ? saved : (mq && mq.matches ? "light" : "dark"));
+    if (mq) {
+      var onChange = function (e) { if (!saved) apply(e.matches ? "light" : "dark"); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+  /* Cùng hệ thiết kế với index.html (docs/design/DESIGN-SITE.md). Phần chung chép từ index.html; phần riêng ở dưới. */
+  :root {
+    --bg: #0E1013;
+    --deep: #08090B;
+    --screen: #05060A;
+    --card: #171A1F;
+    --card-hover: #1C2026;
+    --raised: #20242B;
+    --line: rgba(242, 244, 247, 0.07);
+    --line-2: rgba(242, 244, 247, 0.16);
+    --card-line: transparent;
+    --text: #F2F4F7;
+    --text-2: #A7AFBA;
+    --muted: #7D8592;
+    --accent: #1FAF55;
+    --accent-hover: #2BC064;
+    --on-accent: #04130A;
+    --accent-ink: #3DCB72;
+    --accent-tonal: rgba(31, 175, 85, 0.14);
+    --accent-glow: rgba(31, 175, 85, 0.16);
+    --header: rgba(14, 16, 19, 0.8);
+    --underline: rgba(242, 244, 247, 0.32);
+    --card-shadow: none;
+    --hover-shadow: none;
+    --frame-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+    --sel-small: #4B5262;
+    --warn-bg: rgba(245, 165, 36, 0.10);
+    --warn-line: rgba(245, 165, 36, 0.36);
+    --warn-ink: #F5B44A;
+    --red-ink: #FF8A7F;
+    --ring: #E53935;
+    /* Thẻ giá đảo màu: giao diện tối → thẻ sáng */
+    --flip-bg: #F2F4F7;
+    --flip-text: #0E1116;
+    --flip-text-2: #454D5A;
+    --flip-raised: #E3E7ED;
+    --flip-line: rgba(14, 17, 22, 0.10);
+    --flip-accent-ink: #0F7034;
+    --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #F3F5F8;
+    --deep: #E8EBF0;
+    --card: #FFFFFF;
+    --card-hover: #FFFFFF;
+    --raised: #EDF0F4;
+    --line: rgba(14, 17, 22, 0.08);
+    --line-2: rgba(14, 17, 22, 0.18);
+    --card-line: rgba(14, 17, 22, 0.07);
+    --text: #0E1116;
+    --text-2: #545D6B;
+    --muted: #6E7786;
+    --accent: #13893F;
+    --accent-hover: #0F7034;
+    --on-accent: #FFFFFF;
+    --accent-ink: #0F7034;
+    --accent-tonal: rgba(19, 137, 63, 0.10);
+    --accent-glow: rgba(19, 137, 63, 0.10);
+    --header: rgba(243, 245, 248, 0.82);
+    --underline: rgba(14, 17, 22, 0.3);
+    --card-shadow: 0 1px 2px rgba(14, 17, 22, 0.04);
+    --hover-shadow: 0 8px 24px rgba(14, 17, 22, 0.08);
+    --frame-shadow: 0 32px 80px rgba(14, 17, 22, 0.18);
+    --sel-small: #6E7786;
+    --warn-bg: #FFF6E5;
+    --warn-line: #F0C674;
+    --warn-ink: #8A5300;
+    --red-ink: #B42318;
+    --flip-bg: #0E1013;
+    --flip-text: #F2F4F7;
+    --flip-text-2: #A7AFBA;
+    --flip-raised: #1C2026;
+    --flip-line: rgba(242, 244, 247, 0.10);
+    --flip-accent-ink: #3DCB72;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+  h1, h2, h3 { margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; }
+  h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  b { font-weight: 600; color: var(--text); }
+  a { color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; transition: text-decoration-color 150ms var(--ease), color 150ms var(--ease); }
+  a:hover { text-decoration-color: var(--accent); }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; background: var(--raised); padding: 2px 6px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .gutter { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+
+  /* Icon nét (một bộ, một cỡ, một nét) */
+  .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Dấu riêng: biển giới hạn tốc độ */
+  .sign { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; box-shadow: inset 0 0 0 4px var(--ring); color: #111111; font: 700 13px/1 var(--font); font-variant-numeric: tabular-nums; }
+  .sign.sm { width: 24px; height: 24px; box-shadow: inset 0 0 0 3px var(--ring); font-size: 10px; }
+
+  /* Nút: viên thuốc */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 9999px; border: 1px solid transparent; font: 600 16px/1 var(--font); text-decoration: none; cursor: pointer; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease), box-shadow 150ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  .btn .i { width: 18px; height: 18px; transition: transform 150ms var(--ease); }
+  .btn:hover .i { transform: translateX(2px); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 24px var(--accent-glow); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary { background: var(--raised); color: var(--text); border-color: var(--card-line); }
+  .btn.secondary:hover { border-color: var(--line-2); }
+  .btn.sm { height: 40px; padding: 0 18px; font-size: 14px; box-shadow: none; }
+
+  /* Đầu trang */
+  [id] { scroll-margin-top: 88px; }
+  header.top { position: sticky; top: 0; z-index: 20; background: var(--header); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 800 18px/1 var(--font); letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  nav.links { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 9999px; background: var(--card); border: 1px solid var(--card-line); }
+  nav.links > a { flex: none; padding: 8px 14px; border-radius: 9999px; color: var(--text-2); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 150ms var(--ease), background-color 150ms var(--ease); }
+  nav.links > a:hover { color: var(--text); }
+  nav.links > a[aria-current="page"] { color: var(--text); background: var(--raised); font-weight: 600; }
+  .menu-btn, nav.links > a.nav-buy { display: none; }
+  .head-actions { display: flex; align-items: center; gap: 8px; }
+  .theme-btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border: 1px solid var(--card-line); border-radius: 50%; background: var(--raised); color: var(--text-2); cursor: pointer; transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+  .theme-btn:hover { color: var(--text); border-color: var(--line-2); }
+  .theme-btn .sun { display: none; }
+  :root[data-theme="light"] .theme-btn .sun { display: block; }
+  :root[data-theme="light"] .theme-btn .moon { display: none; }
+
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 12px; margin-bottom: 24px; border-radius: 9999px; background: var(--accent-tonal); color: var(--accent-ink); font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .eyebrow .dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-tonal); }
+  .hl { color: var(--accent-ink); }
+    .eyebrow { font-size: 13px; margin-bottom: 20px; }
+  footer { margin-top: 96px; border-top: 1px solid var(--line); background: var(--deep); padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .wrap { display: grid; gap: 8px; }
+  footer b { font-weight: 800; letter-spacing: -0.01em; }
+
+
+  /* Trang Nhật ký thay đổi: dòng thời gian dọc, mới nhất ở trên */
+  .cl-hero { position: relative; padding-block: 88px 0; overflow: hidden; }
+  .cl-hero::before { content: ""; position: absolute; inset: -30% -10% auto; height: 640px; background: radial-gradient(50% 50% at 50% 50%, var(--accent-glow), transparent 70%); pointer-events: none; z-index: -1; }
+  .cl-hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; max-width: 14ch; }
+  .cl-hero .lede { margin-top: 24px; color: var(--text-2); font-size: 19px; line-height: 1.6; max-width: 40rem; }
+  .cl-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .cl-stats span { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 16px; border-radius: 9999px; background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); color: var(--text-2); font-size: 14px; }
+  .cl-stats b { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .jump { position: sticky; top: 69px; z-index: 10; margin-top: 48px; padding-block: 12px; background: var(--header); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+  .jump .wrap { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .jump .wrap::-webkit-scrollbar { display: none; }
+  .jump small { flex: none; color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .jump a { flex: none; display: inline-grid; place-items: center; min-width: 52px; height: 36px; padding: 0 14px; border-radius: 9999px; background: var(--card); border: 1px solid var(--card-line); color: var(--text-2); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease); }
+  .jump a:hover { color: var(--text); border-color: var(--line-2); }
+  .jump a[aria-current="true"] { background: var(--accent-tonal); border-color: var(--accent); color: var(--text); }
+  [id] { scroll-margin-top: 140px; }
+  .cl-main { padding-top: 24px; }
+  .cl-group { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0 48px; padding-top: 72px; }
+  .cl-ghead { align-self: start; position: sticky; top: 150px; display: grid; gap: 12px; }
+  .cl-line { font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .cl-ghead h2 { font-size: 1.375rem; line-height: 1.3; letter-spacing: -0.02em; }
+  .cl-ghead p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+  ol.tl { list-style: none; margin: 0; padding: 0 0 0 36px; position: relative; display: grid; gap: 16px; }
+  ol.tl::before { content: ""; position: absolute; left: 9px; top: 12px; bottom: -72px; width: 2px; border-radius: 1px; background: var(--line-2); }
+  .cl-group:last-of-type ol.tl::before { bottom: 28px; }
+  .rel { position: relative; }
+  .rel::before { content: ""; position: absolute; left: -33px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent); }
+  .rel.latest::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-tonal), 0 0 18px var(--accent-glow); }
+  .rel.merged::before { box-shadow: inset 0 0 0 2px var(--muted); width: 12px; height: 12px; left: -32px; top: 22px; }
+  .card { background: var(--card); border: 1px solid var(--card-line); box-shadow: var(--card-shadow); border-radius: 24px; padding: 24px 28px 26px; transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+  .card:hover { background: var(--card-hover); box-shadow: var(--hover-shadow); }
+  .card header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; }
+  .card h3 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .card time { margin-left: auto; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 9999px; background: var(--raised); color: var(--text-2); font-size: 13px; font-weight: 500; }
+  .pill.accent { background: var(--accent-tonal); color: var(--accent-ink); font-weight: 600; }
+  .rel.latest .card { box-shadow: var(--frame-shadow); border-color: var(--accent); }
+  .rel.latest .card h3 { font-size: 2rem; }
+  .rel.latest .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px; align-items: start; }
+  ul.changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.changes li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: baseline; color: var(--text-2); font-size: 15px; line-height: 1.6; }
+  .tag { justify-self: start; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 9999px; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; transform: translateY(-1px); }
+  .tag.new { background: var(--accent-tonal); color: var(--accent-ink); }
+  .tag.fix { background: var(--raised); color: var(--text-2); }
+  .rel.merged .card { background: transparent; border: 1px dashed var(--line-2); box-shadow: none; padding: 18px 24px 20px; }
+  .rel.merged .card h3 { font-size: 1.1875rem; color: var(--text-2); }
+  .rel.merged .card header { margin-bottom: 12px; }
+  .rel.merged ul.changes { gap: 8px; }
+  .rel.merged ul.changes li { font-size: 14px; color: var(--muted); }
+  .rel.merged .tag { opacity: 0.8; }
+  .cl-shot { display: grid; gap: 10px; text-decoration: none; color: var(--accent-ink); font-size: 14px; font-weight: 600; }
+  .cl-shot img { display: block; width: 100%; height: auto; border-radius: 14px; background: var(--screen); padding: 5px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); }
+  .cl-shot span::after { content: " →"; }
+  .th-light { display: none !important; }
+  :root[data-theme="light"] .th-light { display: block !important; }
+  :root[data-theme="light"] .th-dark { display: none !important; }
+  .cl-end { margin-top: 96px; display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .cl-end p { color: var(--text-2); font-size: 17px; max-width: 36rem; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .cl-hero .wrap { animation: rise 520ms var(--ease) both; }
+
+  @media (max-width: 1100px) {
+    header.top .wrap { row-gap: 0; }
+    .brand { order: 1; }
+    .head-actions { order: 2; margin-left: auto; }
+    .menu-btn { order: 3; display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 1px solid var(--card-line); border-radius: 50%; background: var(--raised); color: var(--text); cursor: pointer; padding: 0; }
+    .menu-btn svg { width: 20px; height: 20px; }
+    .menu-btn path { transition: transform 160ms var(--ease), opacity 160ms var(--ease); transform-origin: 12px 12px; }
+    header.top.open .menu-btn .l1 { transform: translateY(5px) rotate(45deg); }
+    header.top.open .menu-btn .l2 { opacity: 0; }
+    header.top.open .menu-btn .l3 { transform: translateY(-5px) rotate(-45deg); }
+    nav.links { order: 4; flex-basis: 100%; display: none; flex-direction: column; align-items: stretch; gap: 4px; padding: 8px; margin: 4px 0 16px; border-radius: 24px; }
+    header.top.open nav.links { display: flex; }
+    nav.links > a { font-size: 16px; padding: 14px 18px; }
+    body.menu-open { overflow: hidden; }
+    header.top.open { max-height: 100vh; overflow-y: auto; }
+  }
+  @media (min-width: 1101px) and (max-width: 1260px) {
+    nav.links > a { padding: 8px 9px; font-size: 13.5px; }
+    header.top .wrap { gap: 12px; }
+  }
+  @media (max-width: 480px) {
+    .buy-top { display: none; }
+    nav.links > a.nav-buy { display: inline-flex; justify-content: center; margin-top: 8px; color: var(--on-accent); }
+  }
+  @media (max-width: 980px) {
+    .cl-group { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 56px; }
+    .cl-ghead { position: static; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 16px; }
+    .cl-line { font-size: 3.5rem; }
+    ol.tl::before { bottom: -56px; }
+    .rel.latest .body { grid-template-columns: minmax(0, 1fr); }
+    .cl-shot { max-width: 420px; }
+  }
+  @media (max-width: 640px) {
+    .cl-hero { padding-top: 40px; }
+    .cl-hero h1 { font-size: clamp(2.125rem, 10vw, 2.75rem); line-height: 1.1; }
+    .cl-hero .lede { font-size: 17px; }
+    .eyebrow { font-size: 13px; margin-bottom: 20px; }
+    .jump { margin-top: 32px; }
+    ol.tl { padding-left: 26px; gap: 12px; }
+    ol.tl::before { left: 5px; }
+    .rel::before { left: -27px; top: 22px; width: 12px; height: 12px; }
+    .rel.merged::before { left: -26px; top: 19px; width: 10px; height: 10px; }
+    .card { padding: 18px 18px 20px; border-radius: 20px; }
+    .rel.merged .card { padding: 16px 18px 18px; }
+    .rel.latest .card h3 { font-size: 1.625rem; }
+    .card time { margin-left: 0; flex-basis: 100%; order: 5; font-size: 13px; }
+    ul.changes li { display: block; }
+    ul.changes .tag { margin-right: 8px; transform: translateY(-2px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cl-hero .wrap { animation: none; }
+    .btn, .btn .i, a, .card, .menu-btn path { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+  </defs>
+</svg>
+
+<header class="top gutter">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.svg" width="32" height="32" alt="">NTV DriveTV</a>
+    <nav class="links" id="nav" aria-label="Trang">
+      <a href="index.html">Trang chủ</a>
+      <a href="index.html#tinh-nang">Tính năng</a>
+      <a href="index.html#chia-doi">Chia đôi màn hình</a>
+      <a href="index.html#man-hinh">Màn hình xe</a>
+      <a href="index.html#bang-gia">Bảng giá</a>
+      <a href="index.html#hoi-dap">Hỏi đáp</a>
+      <a href="changelog.html" aria-current="page">Nhật ký thay đổi</a>
+      <a class="btn primary nav-buy" href="index.html#cach-mua">Dùng thử</a>
+    </nav>
+    <div class="head-actions">
+      <button type="button" class="theme-btn" aria-label="Đổi giao diện sáng / tối"><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <a class="btn primary sm buy-top" href="index.html#cach-mua">Dùng thử</a>
+    </div>
+    <button type="button" class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <section class="cl-hero gutter">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Từ bản đầu tiên tới bản 1.7.0</p>
+      <h1>Nhật ký <span class="hl">thay đổi</span></h1>
+      <p class="lede">Mỗi bản DriveTV thêm gì, sửa gì, tóm gọn để đọc nhanh. Bản mới nhất ở trên cùng. Bản nào chỉ chạy thử rồi gộp vào bản sau thì in nhạt hơn.</p>
+      <div class="cl-stats"><span><b>28</b>bản</span><span>Từ <b>16/10/2026</b></span><span>Mới nhất <b>1.7.0</b></span></div>
+    </div>
+  </section>
+
+  <nav class="jump gutter" aria-label="Nhảy tới dòng bản">
+    <div class="wrap"><small>Nhảy tới</small><a href="#ban-1-7">1.7</a><a href="#ban-1-6">1.6</a><a href="#ban-1-5">1.5</a><a href="#ban-1-4">1.4</a><a href="#ban-1-3">1.3</a><a href="#ban-1-2">1.2</a><a href="#ban-1-1">1.1</a><a href="#ban-1-0">1.0</a><a href="#ban-0-x">0.x</a></div>
+  </nav>
+
+  <div class="cl-main gutter">
+    <div class="wrap">
+    <section class="cl-group" id="ban-1-7" aria-labelledby="ban-1-7-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.7</span>
+        <div><h2 id="ban-1-7-t">Bảng lái kính mờ</h2><p>Tháng 12/2026 · 1 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel latest" id="v1-7-0">
+          <article class="card">
+            <header><h3>1.7.0</h3><span class="pill accent">Mới nhất</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Bảng lái kính mờ</b>: nối xe là mở bảng lái với biển giới hạn thật to, chỗ rẽ và làn, cảnh báo Waze Mod, giờ đến, bài đang nghe, thời gian đã lái, hình xe và biển số của bạn.</span></li><li><span class="tag new">Mới</span><span><b>Tự sắp xếp bảng lái</b>: kéo thẻ đổi chỗ, ẩn, đổi cỡ; người ngồi cạnh sửa được cả khi xe đang chạy.</span></li><li><span class="tag new">Mới</span><span><b>Lời chào khi nối xe</b> như trên máy bay: chuông sân bay, câu chào, chuông kết. Chọn câu có sẵn, tự nhập hoặc tắt.</span></li><li><span class="tag new">Mới</span><span>Hướng rẽ Google Maps bật sẵn, hiện trên bảng lái cả khi chưa mở Waze Mod. Chỉ còn một cài đặt Giao diện: Tự động, Sáng, Tối.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Trang chủ YouTube không còn hiện thẻ đang phát giả "YouTube 0:00".</span></li></ul><a class="cl-shot" href="index.html#bang-lai"><img class="th-dark" src="img/bang-lai-8in-nav-toi.jpg" width="842" height="592" loading="lazy" alt="Bảng lái kính mờ ban đêm: biển 60 thật to, rẽ phải 250 m, cảnh báo, điểm đến 20:49, bài đang nghe."><img class="th-light" src="img/bang-lai-8in-nav-sang.jpg" width="842" height="592" loading="lazy" alt="Bảng lái kính mờ ban ngày: biển 60 thật to, rẽ phải 250 m, cảnh báo, điểm đến 20:49, bài đang nghe."><span>Xem bảng lái mới</span></a></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-6" aria-labelledby="ban-1-6-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.6</span>
+        <div><h2 id="ban-1-6-t">Sáng tối theo xe, YouTube Music</h2><p>Tháng 12/2026 · 2 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel merged" id="v1-6-1">
+          <article class="card">
+            <header><h3>1.6.1</h3><span class="pill">Gộp vào 1.7.0</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Sáng / tối theo màn xe</b>: YouTube, bong bóng, menu tự đổi màu theo ngày đêm của xe, video vẫn chạy.</span></li><li><span class="tag new">Mới</span><span><b>Lệnh giọng nói</b>: "toàn màn hình", "chỉ nghe tiếng", "bài tiếp", "YouTube Music"… Câu khác vẫn tìm trên YouTube.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-6-0">
+          <article class="card">
+            <header><h3>1.6.0</h3><span class="pill">Gộp vào 1.6.1</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Bảng lái chữ lớn khi bật "Chỉ nghe tiếng": tốc độ, chỗ rẽ, giờ đến, bài đang nghe.</span></li><li><span class="tag new">Mới</span><span><b>YouTube Music</b> ngay trong DriveTV, dùng được nút vô-lăng và giọng nói.</span></li><li><span class="tag new">Mới</span><span>Google Maps và Waze cùng dẫn đường thì theo hướng rẽ của Google Maps.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Chia đôi không còn mất dẫn đường khi màn xe chuyển sang camera lùi rồi quay lại.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Hết cảnh video đen đứng ở 0 giây sau khi mất 4G giữa đường.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-5" aria-labelledby="ban-1-5-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.5</span>
+        <div><h2 id="ban-1-5-t">Giao diện mới, thanh nhanh</h2><p>Tháng 12/2026 · 1 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel" id="v1-5-0">
+          <article class="card">
+            <header><h3>1.5.0</h3><time>14/12/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Giao diện mới</b> màu xanh lá, gọn hơn, có sáng / tối trên điện thoại. App điện thoại còn 4 thẻ, có thẻ Chia đôi riêng.</span></li><li><span class="tag new">Mới</span><span><b>Thanh nhanh trên màn xe</b>: tìm bằng giọng nói, chỉ nghe tiếng, bật tắt bong bóng, báo sai, chia đôi.</span></li><li><span class="tag new">Mới</span><span>Chọn chất lượng video từ 144p tới 1080p, mặc định 480p cho đỡ tốn 4G.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Chất lượng chọn trong YouTube được giữ tới hết video; bấm Next 2 lần bật được micro trên máy vivo.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-4" aria-labelledby="ban-1-4-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.4</span>
+        <div><h2 id="ban-1-4-t">Chia đôi màn hình</h2><p>Tháng 11 – 12/2026 · 8 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel merged" id="v1-4-7">
+          <article class="card">
+            <header><h3>1.4.7</h3><span class="pill">Gộp vào 1.5.0</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Chọn video bằng núm xoay cho xe không có cảm ứng (như Mazda).</span></li><li><span class="tag fix">Sửa lỗi</span><span>Bấm Next 2 lần ra lệnh giọng nói được trên máy vivo bản Trung Quốc.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-4-6">
+          <article class="card">
+            <header><h3>1.4.6</h3><span class="pill">Gộp vào 1.5.0</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Hết trang trắng trên màn xe với máy chip MediaTek (như TCL).</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-4-5">
+          <article class="card">
+            <header><h3>1.4.5</h3><span class="pill">Gộp vào 1.4.6</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Bớt giật, bớt nóng máy với video 60 khung hình (vlog lái xe, game, thể thao).</span></li><li><span class="tag fix">Sửa lỗi</span><span>4G yếu thì tự hạ chất lượng cho đỡ khựng; máy quá nóng thì tạm hạ 480p.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Bong bóng không còn nhảy hình khi Waze Mod gửi số liệu chậm.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-4-4">
+          <article class="card">
+            <header><h3>1.4.4</h3><span class="pill">Gộp vào 1.5.0</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Nút "Mở YouTube" trên điện thoại; tự toàn màn hình sau khi tìm bằng giọng nói.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Đăng nhập YouTube chỉ cần một lần; bàn phím không còn che ô nhập.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-4-3">
+          <article class="card">
+            <header><h3>1.4.3</h3></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Chia đôi mát và ổn định hơn, khung không còn kẹt đen hay quay vòng.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Máy Android 12 trở xuống được báo rõ là chưa chia đôi được.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-4-2">
+          <article class="card">
+            <header><h3>1.4.2</h3></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Android 17: khung chia đôi không đen khi tắt màn điện thoại, đổi app trên xe không mất dẫn đường.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-4-1">
+          <article class="card">
+            <header><h3>1.4.1</h3></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Bong bóng kéo được khắp màn, ẩn bớt tốc độ hay cảnh báo, gọn tới mức chỉ còn biển giới hạn.</span></li><li><span class="tag new">Mới</span><span>Menu trên xe gọn hơn; chỉnh độ chi tiết Google Maps trong khung chia đôi.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Khung chia đôi không còn đen khi tắt màn điện thoại.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-4-0">
+          <article class="card">
+            <header><h3>1.4.0</h3><span class="pill">Gộp vào 1.4.1</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Chia đôi màn hình</b>: YouTube một bên, Waze hay app khác một bên, chạm được trên màn xe (cần Shizuku, Android 13 trở lên).</span></li><li><span class="tag new">Mới</span><span>Menu trên xe mới với nút bánh răng xanh; app điện thoại gọn lại.</span></li><li><span class="tag new">Mới</span><span>Bong bóng luôn lấy tốc độ từ Waze Mod.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-3" aria-labelledby="ban-1-3-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.3</span>
+        <div><h2 id="ban-1-3-t">Tìm bằng giọng nói qua nút Next</h2><p>Tháng 10 – 11/2026 · 7 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel merged" id="v1-3-6">
+          <article class="card">
+            <header><h3>1.3.6</h3><span class="pill">Gộp vào 1.4.1</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Màn xe trắng trên máy chip MediaTek (TCL): DriveTV tự gỡ chặn và chỉ cách khắc phục.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-3-5">
+          <article class="card">
+            <header><h3>1.3.5</h3><span class="pill">Gộp vào 1.4.1</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Có lại cách "Next rồi Prev" để tìm bằng giọng nói, cho màn Android độ trên xe.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Màn xe trắng, YouTube không tải: app tự khởi động lại trang và nhắc chỉnh pin.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-3-4">
+          <article class="card">
+            <header><h3>1.3.4</h3><span class="pill">Gộp vào 1.4.1</span></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Đổi kiểu và cỡ bong bóng ngay trên màn xe.</span></li><li><span class="tag new">Mới</span><span>Chỉnh được khoảng cách giữa 2 lần bấm Next; giữ nút Next nhận chắc hơn.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Samsung S24 Ultra: bấm Next một lần không còn mở nghe giọng nói nhầm.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-3-3">
+          <article class="card">
+            <header><h3>1.3.3</h3><time>07/11/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Vietmap Live 3.4.4 không còn dùng được: app báo rõ và chuyển sang Waze Mod.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel merged" id="v1-3-2">
+          <article class="card">
+            <header><h3>1.3.2</h3><span class="pill">Bỏ qua, thay bằng 1.3.3</span><time>07/11/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Bản dựng sớm, không phát hành, thay bằng 1.3.3.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-3-1">
+          <article class="card">
+            <header><h3>1.3.1</h3><time>07/11/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Thêm cách gọi giọng nói: giữ nút bài tiếp, hoặc bấm Next rồi Prev.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Bấm Next 2 lần nghe được trên máy Android 11 (như Redmi K20 Pro).</span></li><li><span class="tag fix">Sửa lỗi</span><span>Hết hạn dùng thử thì nút vô-lăng không còn mở video chạy ngầm.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-3-0">
+          <article class="card">
+            <header><h3>1.3.0</h3><time>27/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Bấm Next 2 lần để tìm bằng giọng nói</b>: nghe bíp, nói tên video, không cần chạm màn.</span></li><li><span class="tag new">Mới</span><span>Nhóm Facebook NTV DriveTV; hàng Chạy nền và MIUI ở Tổng quan.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Chuyển bài không còn mất tiếng; có mạng lại thì trang tự tải lại.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Máy Xiaomi tắt Waze Mod khi khoá máy thì app tự nối lại.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-2" aria-labelledby="ban-1-2-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.2</span>
+        <div><h2 id="ban-1-2-t">Hướng rẽ Google Maps</h2><p>Tháng 10/2026 · 1 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel" id="v1-2-0">
+          <article class="card">
+            <header><h3>1.2.0</h3><time>25/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>Hướng rẽ từ Google Maps</b> trên bong bóng và thẻ cạnh bản đồ: mũi tên, khoảng cách, tên đường.</span></li><li><span class="tag new">Mới</span><span>App chỉ đọc thông báo dẫn đường của Google Maps, không đọc thông báo khác.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-1" aria-labelledby="ban-1-1-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.1</span>
+        <div><h2 id="ban-1-1-t">Giọng nói tự phát, mở trên xe từ điện thoại</h2><p>Tháng 10/2026 · 3 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel" id="v1-1-2">
+          <article class="card">
+            <header><h3>1.1.2</h3><time>21/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Nút chuyển bài trên vô-lăng chuyển sang video kế thay vì chỉ tua 10 giây.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Phụ đề YouTube luôn tắt; ghi rõ chạm biểu tượng nào để xem video.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Báo lỗi luôn kèm nhật ký để sửa nhanh hơn.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-1-1">
+          <article class="card">
+            <header><h3>1.1.1</h3><time>20/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag fix">Sửa lỗi</span><span>Đăng nhập YouTube không còn bị Google báo "không an toàn".</span></li><li><span class="tag fix">Sửa lỗi</span><span>Màn chào hiện đúng số ngày dùng thử.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v1-1-0">
+          <article class="card">
+            <header><h3>1.1.0</h3><time>20/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span><b>"Hey Google, phát … trên DriveTV"</b> tự tìm và phát luôn video đầu.</span></li><li><span class="tag new">Mới</span><span><b>Mở trên xe từ điện thoại</b>: gõ từ khoá, dán link, chia sẻ từ app YouTube; trang lưu sẵn.</span></li><li><span class="tag new">Mới</span><span>Báo lỗi app ngay trên xe trong 2 chạm; nhắc khi có bản mới.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Android 10 mở app không còn bị đóng ngay.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-1-0" aria-labelledby="ban-1-0-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">1.0</span>
+        <div><h2 id="ban-1-0-t">Bản bán đầu tiên</h2><p>Tháng 10/2026 · 1 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel" id="v1-0-0">
+          <article class="card">
+            <header><h3>1.0.0</h3><span class="pill accent">Bản bán đầu tiên</span><time>18/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Đăng nhập Google, dùng thử, bản quyền dùng được cả khi mất mạng.</span></li><li><span class="tag new">Mới</span><span>Biểu tượng cảnh báo vẽ lại kiểu tròn màu, liếc là nhận ra.</span></li><li><span class="tag new">Mới</span><span>Sang Google Maps vẫn phát tiếng video; chạm xuyên bong bóng xuống video.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+    <section class="cl-group" id="ban-0-x" aria-labelledby="ban-0-x-t">
+      <div class="cl-ghead">
+        <span class="cl-line" aria-hidden="true">0.x</span>
+        <div><h2 id="ban-0-x-t">Những bản đầu tiên</h2><p>Tháng 10/2026 · 4 bản</p></div>
+      </div>
+      <ol class="tl">
+        <li class="rel" id="v0-6-2">
+          <article class="card">
+            <header><h3>0.6.2</h3><time>16/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>YouTube trên xe luôn tiếng Việt, kể cả khi điện thoại để tiếng Anh.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v0-6-1">
+          <article class="card">
+            <header><h3>0.6.1</h3><time>16/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Tìm YouTube bằng giọng nói trên xe.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Đăng nhập YouTube thử nhiều cách cho đỡ bị Google chặn.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v0-6-0">
+          <article class="card">
+            <header><h3>0.6.0</h3><time>16/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>Màn điện thoại làm lại; YouTube trên xe đổi sáng / tối theo ngày đêm.</span></li><li><span class="tag new">Mới</span><span>Thẻ tốc độ cạnh bản đồ rõ hơn, bớt nháy.</span></li><li><span class="tag fix">Sửa lỗi</span><span>Trang trên xe không còn chỉ vẽ ở một góc màn.</span></li></ul></div>
+          </article>
+        </li>
+        <li class="rel" id="v0-5-0">
+          <article class="card">
+            <header><h3>0.5.0</h3><span class="pill">Bản đầu tiên</span><time>16/10/2026</time></header>
+            <div class="body"><ul class="changes"><li><span class="tag new">Mới</span><span>YouTube và trang web trên màn Android Auto, khoá điện thoại vẫn phát tiếng.</span></li><li><span class="tag new">Mới</span><span>Bong bóng tốc độ từ Waze Mod, dọc hoặc ngang, lố tốc độ thì nháy đỏ.</span></li><li><span class="tag new">Mới</span><span>Menu trên xe, nút vô-lăng, núm xoay; báo sai bản đồ trong 2 chạm.</span></li><li><span class="tag new">Mới</span><span>Thẻ tốc độ cạnh bản đồ khi đang dẫn đường.</span></li></ul></div>
+          </article>
+        </li>
+      </ol>
+    </section>
+      <div class="cl-end">
+        <p>Có bản mới là app nhắc bạn cập nhật trên Google Play. Chưa dùng DriveTV thì nhắn mình để được cài thử trên xe bạn.</p>
+        <a class="btn primary" href="index.html#cach-mua">Dùng thử miễn phí <svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="gutter">
+  <div class="wrap">
+    <p><b>NTV DriveTV</b> · bản 1.7.0 · <a href="index.html">Trang chủ</a></p>
+    <p>Chỉ xem video khi xe đã dừng. Đang lái thì mắt nhìn đường.</p>
+    <p>NTV DriveTV không thuộc Google, YouTube, Waze hay nhóm làm Waze Mod, cũng không được các bên này hậu thuẫn. Các tên này chỉ dùng để nói app chạy cùng với chúng.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Menu dạng hamburger trên điện thoại / máy tính bảng
+    var header = document.querySelector("header.top");
+    var menuBtn = document.querySelector(".menu-btn");
+    function setMenu(open) {
+      header.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    }
+    menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+    document.querySelectorAll("#nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+    // Nút đổi giao diện sáng / tối (dùng chung lựa chọn với trang chủ)
+    var themeBtn = document.querySelector(".theme-btn");
+    function themeLabel() { themeBtn.setAttribute("aria-label", window.DRIVETV_THEME.get() === "light" ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng"); }
+    if (themeBtn && window.DRIVETV_THEME) {
+      themeLabel();
+      themeBtn.addEventListener("click", function () { window.DRIVETV_THEME.set(window.DRIVETV_THEME.get() === "light" ? "dark" : "light"); themeLabel(); });
+    }
+
+    // Tô ô "Nhảy tới" theo dòng bản đang xem
+    var chips = document.querySelectorAll(".jump a");
+    var groups = document.querySelectorAll(".cl-group");
+    function mark() {
+      var cur = groups[0];
+      groups.forEach(function (g) { if (g.getBoundingClientRect().top < 200) cur = g; });
+      chips.forEach(function (c) {
+        var on = c.getAttribute("href") === "#" + cur.id;
+        if (on) { c.setAttribute("aria-current", "true"); if (c.scrollIntoView && c.parentNode.scrollWidth > c.parentNode.clientWidth) c.parentNode.scrollLeft = c.offsetLeft - 80; }
+        else c.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  })();
+</script>
+</body>
+</html>
